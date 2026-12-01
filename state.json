@@ -492,37 +492,37 @@
       "id": "1",
       "title": "新北市新店區安德段923、928、929及930地號部分土地公開招租",
       "date": "",
-      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MDA4NDU="
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MDQ5MjA="
     },
     {
       "id": "2",
       "title": "116年公館場、雙溪場淤泥處理廠委外操作維護勞務採購(開口契約含數量及年度擴充)",
       "date": "",
-      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzOTYyMjg="
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MDA4NDU="
     },
     {
       "id": "3",
       "title": "單突緣單承口套筒財物採購",
       "date": "",
-      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzOTk1MDU="
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzOTYyMjg="
     },
     {
       "id": "4",
       "title": "116年陽明分處換表作業勞務採購(開口契約含數量擴充)",
       "date": "",
-      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MDAxODU="
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzOTk1MDU="
     },
     {
       "id": "5",
       "title": "116年北區分處換表作業勞務採購(開口契約含數量擴充)",
       "date": "",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?_csrf=0fa6a3c1-1b9d-4cd0-8bf4-45df6b0fb813&pk=70024598&status=&searchTenderCaseNo=&searchAssetsName=&searchOrgName=&searchOrgId=3.79.27&searchBeginNoticeDate=&searchEndNoticeDate=&searchBeginTenderDeadline=&searchEndTenderDeadline=&pageModel.rowsPerPage=50&pageModel.pagePosition=0"
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MDAxODU="
     },
     {
       "id": "6",
       "title": "116年南區分處換表作業勞務採購(開口契約含數量擴充)",
       "date": "",
-      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzOTczNzc="
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?_csrf=0fa6a3c1-1b9d-4cd0-8bf4-45df6b0fb813&pk=70024598&status=&searchTenderCaseNo=&searchAssetsName=&searchOrgName=&searchOrgId=3.79.27&searchBeginNoticeDate=&searchEndNoticeDate=&searchBeginTenderDeadline=&searchEndTenderDeadline=&pageModel.rowsPerPage=50&pageModel.pagePosition=0"
     },
     {
       "id": "7",
@@ -552,13 +552,13 @@
       "id": "11",
       "title": "116年淤泥餅清運再利用勞務採購(開口契約含數量及年度擴充)",
       "date": "",
-      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzOTI0NDQ="
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzOTM4OTc="
     },
     {
       "id": "12",
       "title": "延性鑄鐵直管及管件財物採購(開口契約含後續擴充)",
       "date": "",
-      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzOTI1NDQ="
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzODIwMDY="
     },
     {
       "id": "14",
@@ -1781,6 +1781,12 @@
       "id": "案號115A-075",
       "title": "115-117年度臺南市新市區新市安居社會住宅建物維護修繕及巡檢服務委託服務案",
       "date": "2026-11-30",
+      "url": "https://www.hurc.org.tw/hurc/procurement"
+    },
+    {
+      "id": "案號115B-067",
+      "title": "115-118年台南市新市區「新市安居」停車場委託經營管理案",
+      "date": "2026-12-01",
       "url": "https://www.hurc.org.tw/hurc/procurement"
     }
   ],
@@ -6730,6 +6736,12 @@
       "title": "土銀與您防範盜轉，強化交易安全",
       "date": "",
       "url": "https://www.landbank.com.tw/Bulletin/Detail/ff4c98ce-ff36-402c-a316-b50100413bf2?code=H400"
+    },
+    {
+      "id": "",
+      "title": "本行個人網路銀行及行動銀行將於115年11月30日 (星期一) 16:00~19:00進行系統維護作業，作業期間如遇連線中斷或無法登入，敬請重新操作或稍後再試。",
+      "date": "",
+      "url": "https://www.landbank.com.tw/Bulletin/Detail/cc16291f-7e25-4d94-beef-b512002067b2?code=H400"
     }
   ],
   "台北市都市更新處": [
@@ -6864,6 +6876,36 @@
       "title": "本處4個聘用職缺上網徵才，上網至115.11.30止",
       "date": "2026-11-24",
       "url": "https://uro.gov.taipei/News_Content.aspx?n=3ADF6474408DA0C5&sms=78D644F2755ACCAA&s=7720AF78DBABD607"
+    },
+    {
+      "id": "",
+      "title": "公告修訂「臺北市政府受理土地及合法建築物所有權人提議劃定更新地區提議劃定書表格式（迅行劃定）」（1150316起適用）",
+      "date": "2026-03-13",
+      "url": "https://uro.gov.taipei/News_Content.aspx?n=3ADF6474408DA0C5&sms=78D644F2755ACCAA&s=7FCEE1E3B225C305"
+    },
+    {
+      "id": "",
+      "title": "國防部「全民安全指引」網站",
+      "date": "2026-03-12",
+      "url": "https://uro.gov.taipei/News_Content.aspx?n=3ADF6474408DA0C5&sms=78D644F2755ACCAA&s=96288784D6076F24"
+    },
+    {
+      "id": "",
+      "title": "消費者保護教育宣導資訊",
+      "date": "2026-03-03",
+      "url": "https://uro.gov.taipei/News_Content.aspx?n=3ADF6474408DA0C5&sms=78D644F2755ACCAA&s=1444415A3FB727A2"
+    },
+    {
+      "id": "",
+      "title": "交通安全 你我有責:我看得見您 您看得見我",
+      "date": "2026-01-07",
+      "url": "https://uro.gov.taipei/News_Content.aspx?n=3ADF6474408DA0C5&sms=78D644F2755ACCAA&s=4A92CDBEDB835D07"
+    },
+    {
+      "id": "",
+      "title": "本處企劃科「工程員」公開徵才(上網至114年10月31日止)",
+      "date": "2025-10-08",
+      "url": "https://uro.gov.taipei/News_Content.aspx?n=3ADF6474408DA0C5&sms=78D644F2755ACCAA&s=0A140939F2780AFE"
     }
   ],
   "_watch": {
@@ -6918,5 +6960,36 @@
       "url": ""
     }
   ],
-  "臺北市住都中心": []
+  "臺北市住都中心": [
+    {
+      "id": "",
+      "title": "跳到主要內容",
+      "date": "2026-12-01",
+      "url": "https://thurc.org.taipei/ThurcTaipei/Portal/Procurement?kind=1"
+    },
+    {
+      "id": "",
+      "title": "主要內容區塊 :::",
+      "date": "2026-12-01",
+      "url": "https://thurc.org.taipei/ThurcTaipei/Portal/Procurement?kind=1"
+    },
+    {
+      "id": "",
+      "title": "無法決標公告",
+      "date": "2026-12-01",
+      "url": "https://thurc.org.taipei/ThurcTaipei/Portal/Procurement?kind=3"
+    },
+    {
+      "id": "",
+      "title": "歷史招標公告",
+      "date": "2026-12-01",
+      "url": "https://thurc.org.taipei/ThurcTaipei/Portal/Procurement?kind=9"
+    },
+    {
+      "id": "",
+      "title": "下方選單連結區 :::",
+      "date": "2026-12-01",
+      "url": "https://thurc.org.taipei/ThurcTaipei/Portal/Procurement?kind=1"
+    }
+  ]
 }
