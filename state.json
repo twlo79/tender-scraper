@@ -510,13 +510,13 @@
       "id": "4",
       "title": "116年陽明分處換表作業勞務採購(開口契約含數量擴充)",
       "date": "",
-      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzOTYyMjg="
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzOTUxODM="
     },
     {
       "id": "5",
       "title": "116年北區分處換表作業勞務採購(開口契約含數量擴充)",
       "date": "",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?_csrf=0fa6a3c1-1b9d-4cd0-8bf4-45df6b0fb813&pk=70024598&status=&searchTenderCaseNo=&searchAssetsName=&searchOrgName=&searchOrgId=3.79.27&searchBeginNoticeDate=&searchEndNoticeDate=&searchBeginTenderDeadline=&searchEndTenderDeadline=&pageModel.rowsPerPage=50&pageModel.pagePosition=0"
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzOTUyMzQ="
     },
     {
       "id": "6",
@@ -3738,30 +3738,6 @@
   "Google Alerts": [
     {
       "id": "",
-      "title": "員林市戶政、地政聯合辦公廳舍動土 - 臺灣導報",
-      "date": "2026-10-06",
-      "url": "https://taiwanreports.com/archives/1017675"
-    },
-    {
-      "id": "",
-      "title": "彰化地檢署偵辦5合1選舉首件候選人遭羈押禁見 - 臺灣導報",
-      "date": "2026-10-06",
-      "url": "https://taiwanreports.com/archives/1017566"
-    },
-    {
-      "id": "",
-      "title": "社會傳真 - 臺灣導報",
-      "date": "2026-10-06",
-      "url": "https://taiwanreports.com/archives/1017562"
-    },
-    {
-      "id": "",
-      "title": "AAA遊戲開發現困境SNK高層：中小業者填補市場空缺 - 蕃新聞",
-      "date": "2026-10-06",
-      "url": "https://n.yam.com/Article/20261006428682"
-    },
-    {
-      "id": "",
       "title": "活動報名 - 彰化縣政府全球資訊網",
       "date": "2026-10-06",
       "url": "https://www.chcg.gov.tw/ch2/index.aspx/event-registration.aspx?date1=2026/10/07&date2=2026/11/11&schtxt="
@@ -5535,6 +5511,30 @@
       "title": "115年度第2次彰化縣縣有非公用不動產標租公告",
       "date": "2026-11-28",
       "url": "https://finance.taitung.gov.tw/News_Content.aspx?n=13600&sms=12738&s=150753"
+    },
+    {
+      "id": "",
+      "title": "台中捷運綠線4大土地開發案進度曝光！四維國小站完工、南屯站動工車站周邊街區跟著升級",
+      "date": "2026-12-02",
+      "url": "https://news.pchome.com.tw/living/m00363/20261203/index-79624730021100363009.html"
+    },
+    {
+      "id": "",
+      "title": "公開標租墾丁國家森林遊樂區遊客中心餐飲區 - 屏東分署",
+      "date": "2026-12-01",
+      "url": "https://pingtung.forest.gov.tw/0000723/0079736"
+    },
+    {
+      "id": "",
+      "title": "土地標租清冊 - 高速公路局",
+      "date": "2026-12-01",
+      "url": "https://www.freeway.gov.tw/BBsFiles%5C20261201%5C55461.PDF"
+    },
+    {
+      "id": "",
+      "title": "本處辦理「石硦林場休憩區出租案」第1次公開標租",
+      "date": "2026-12-01",
+      "url": "https://admin.taiwan.net.tw/siraya-nsa/NewsSiraya/News?a=823&id=36843"
     }
   ],
   "國防部政治作戰局": [
@@ -6742,6 +6742,12 @@
       "title": "本行個人網路銀行及行動銀行將於115年11月30日 (星期一) 16:00~19:00進行系統維護作業，作業期間如遇連線中斷或無法登入，敬請重新操作或稍後再試。",
       "date": "",
       "url": "https://www.landbank.com.tw/Bulletin/Detail/cc16291f-7e25-4d94-beef-b512002067b2?code=H400"
+    },
+    {
+      "id": "",
+      "title": "115年12月03日(星期四)17:00~18:30進行帳戶連結支付(Account Link)系統維護公告",
+      "date": "",
+      "url": "https://www.landbank.com.tw/Bulletin/Detail/5312886a-18ab-406b-bb4c-b51300760acd?code=H400"
     }
   ],
   "台北市都市更新處": [
