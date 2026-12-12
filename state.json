@@ -3810,18 +3810,6 @@
   "Google Alerts": [
     {
       "id": "",
-      "title": "七星管理處公告新北市汐止區福德段7地號部分國有土地標租結果 - 農田水利署",
-      "date": "2026-10-07",
-      "url": "https://www.ia.gov.tw/zh-TW/news/NewsContent?a=2075&nid=29883&sdate=&edate=&q=&p=1&listid=2075&g=7&d="
-    },
-    {
-      "id": "",
-      "title": "台南地政局聯合標售開標5標6筆土地標出逾8.5億元 - 蕃新聞",
-      "date": "2026-10-07",
-      "url": "https://n.yam.com/Article/20261007277057"
-    },
-    {
-      "id": "",
       "title": "育碧傳重啟《看門狗》系列總監剪輯版有望2027 年問世 - PChome Online 新聞",
       "date": "2026-10-07",
       "url": "https://news.pchome.com.tw/science/sunmedia/20261007/index-79136726233112329005.html"
@@ -5607,6 +5595,18 @@
       "title": "標租文件補充說明 - 高速公路局",
       "date": "2026-12-09",
       "url": "https://www.freeway.gov.tw/%5C%5C/BBsFiles%5C20261207%5C55519.PDF"
+    },
+    {
+      "id": "",
+      "title": "1151211《今日國內重點新聞》 - 台灣華報",
+      "date": "2026-12-11",
+      "url": "https://www.kingtop.com.tw/detail.php?type=catalog&catalog_id=5&id=56610"
+    },
+    {
+      "id": "",
+      "title": "公告 - 新北市中和區公所",
+      "date": "2026-12-10",
+      "url": "https://www.zhonghe.ntpc.gov.tw/home.jsp?id=d1350b7a0bdca3ae&act=be4f48068b2b0031&dataserno=c7813c0e987e6831deecd2beaac0e119"
     }
   ],
   "國防部政治作戰局": [
@@ -6862,6 +6862,12 @@
       "title": "本行對外服務及自動化服務設備12/13(日)凌晨02:30~03:30及夜間22:30~23:30期間停止服務公告。",
       "date": "",
       "url": "https://www.landbank.com.tw/Bulletin/Detail/3d6518c7-90da-44d2-a0ec-b333003ff4d7?code=H400"
+    },
+    {
+      "id": "",
+      "title": "本行網路銀行金融XML憑證服務115年12月15日17:00~19:30系統維護公告",
+      "date": "",
+      "url": "https://www.landbank.com.tw/Bulletin/Detail/6d94fca0-6c67-4910-9564-b51c0015fdfc?code=H400"
     }
   ],
   "台北市都市更新處": [
@@ -7120,6 +7126,12 @@
       "id": "",
       "title": "「新北市板橋區浮洲火車站南側街廓8及街廓19公辦都市更新案」招商前置作業階段建築規劃委託服務案",
       "date": "2026-11-20",
+      "url": ""
+    },
+    {
+      "id": "",
+      "title": "115年第1次標租第1次公告「115年板橋江翠2號、泰山中山社宅店鋪」市有財產案",
+      "date": "2026-12-04",
       "url": ""
     }
   ],
