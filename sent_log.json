@@ -1,83 +1,4 @@
 {
-  "2026-11-13 01:30": {
-    "_summary": {
-      "total_fetched": 210,
-      "total_new": 17,
-      "total_notify": 2,
-      "line_pushed": true
-    },
-    "台北自來水處": {
-      "fetched": 20,
-      "new": 0,
-      "notify": 0
-    },
-    "國營台鐵": {
-      "fetched": 3,
-      "new": 0,
-      "notify": 0
-    },
-    "農業部 瑠公管理處": {
-      "fetched": 15,
-      "new": 0,
-      "notify": 0
-    },
-    "郵局房地產出租": {
-      "fetched": 5,
-      "new": 0,
-      "notify": 0
-    },
-    "台北市財政局": {
-      "fetched": 8,
-      "new": 0,
-      "notify": 0
-    },
-    "國家住宅及都市更新中心": {
-      "fetched": 27,
-      "new": 3,
-      "notify": 0
-    },
-    "國有財產署": {
-      "fetched": 1,
-      "new": 0,
-      "notify": 0
-    },
-    "政府採購網": {
-      "fetched": 66,
-      "new": 3,
-      "notify": 1,
-      "items": [
-        "臺北市市政大樓市有公用房地出租供設置鐘錶部招租案"
-      ]
-    },
-    "教育部學產基金": {
-      "fetched": 3,
-      "new": 1,
-      "notify": 0
-    },
-    "台北市都發局": {
-      "fetched": 30,
-      "new": 0,
-      "notify": 0
-    },
-    "國防部政治作戰局": {
-      "fetched": 20,
-      "new": 0,
-      "notify": 0
-    },
-    "土地銀行出租不動產": {
-      "fetched": 2,
-      "new": 0,
-      "notify": 0
-    },
-    "Google Alerts": {
-      "fetched": 10,
-      "new": 10,
-      "notify": 1,
-      "items": [
-        "115年11月本市現代化公有零售市場攤位標租公告 - 新北市板橋區公所"
-      ]
-    }
-  },
   "2026-11-14 01:30": {
     "_summary": {
       "total_fetched": 173,
@@ -2757,6 +2678,98 @@
       "items": [
         "115年度臺北永吉段都更案店鋪、住宅國有學產不動產第4次公開標租 - 教育部"
       ]
+    }
+  },
+  "2026-12-14 01:30": {
+    "_summary": {
+      "total_fetched": 161,
+      "total_new": 5,
+      "total_notify": 2,
+      "line_pushed": true
+    },
+    "台北自來水處": {
+      "fetched": 13,
+      "new": 0,
+      "notify": 0
+    },
+    "國營台鐵": {
+      "fetched": 4,
+      "new": 2,
+      "notify": 2,
+      "items": [
+        "【臺北營業分處】【停車場標租】【七堵車站前後站汽車、機車停車場（七堵停1停車場，基隆市七堵區明德段294、295、296、336、337、338─1、341、565地號部分空間）標租案】【1151214─1151229】",
+        "【臺北營業分處】【土地出租】【新北市板橋區光華段568地號土地標租案】【115年12月14日~115年12月31日】"
+      ]
+    },
+    "農業部 瑠公管理處": {
+      "fetched": 15,
+      "new": 0,
+      "notify": 0
+    },
+    "郵局房地產出租": {
+      "fetched": 2,
+      "new": 0,
+      "notify": 0
+    },
+    "台北市財政局": {
+      "fetched": 7,
+      "new": 0,
+      "notify": 0
+    },
+    "台北市都市更新處": {
+      "fetched": 20,
+      "new": 0,
+      "notify": 0
+    },
+    "國家住宅及都市更新中心": {
+      "fetched": 30,
+      "new": 0,
+      "notify": 0
+    },
+    "新北市住都中心": {
+      "fetched": 5,
+      "new": 0,
+      "notify": 0
+    },
+    "臺北市住都中心": {
+      "fetched": 5,
+      "new": 0,
+      "notify": 0
+    },
+    "國有財產署": {
+      "fetched": 0,
+      "new": 0,
+      "notify": 0
+    },
+    "政府採購網": {
+      "fetched": 0,
+      "new": 0,
+      "notify": 0
+    },
+    "教育部學產基金": {
+      "fetched": 4,
+      "new": 0,
+      "notify": 0
+    },
+    "台北市都發局": {
+      "fetched": 30,
+      "new": 0,
+      "notify": 0
+    },
+    "國防部政治作戰局": {
+      "fetched": 21,
+      "new": 0,
+      "notify": 0
+    },
+    "土地銀行出租不動產": {
+      "fetched": 2,
+      "new": 0,
+      "notify": 0
+    },
+    "Google Alerts": {
+      "fetched": 3,
+      "new": 3,
+      "notify": 0
     }
   }
 }
