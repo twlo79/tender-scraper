@@ -1,14 +1,4 @@
 {
-  "2026-11-14": {
-    "date": "2026-11-14",
-    "sources": {},
-    "total_new": 0,
-    "total_pushed": 0,
-    "errors": [
-      "GET å¤±æ https://www.water.gov.taipei/News.aspx?n=D2818696FF5048B8&sms=B6EE39DA23E072F5ï¼HTTPSConnectionPool(host='www.water.gov.taipei', port=443): Max retries exceeded with url: /News.aspx?n=D2818696FF5048B8&sms=B6EE39DA23E072F5 (Caused by NameResolutionError(\"HTTPSConnection(host='www.water.gov.taipei', port=443): Failed to resolve 'www.water.gov.taipei' ([Errno -3] Temporary failure in name resolution)\"))"
-    ],
-    "line": "無推播（0 筆）"
-  },
   "2026-11-15": {
     "date": "2026-11-15",
     "sources": {},
@@ -318,6 +308,17 @@
     "errors": [
       "[æ¿åºæ¡è³¼ç¶²/è²¡ç©åºç§/åºç§] é£ç·å¤±æï¼500 Server Error: Internal Server Error for url: https://web.pcc.gov.tw/opas/arpam/public/readArpam?searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F04&searchEndNoticeDate=2026%2F12%2F14&pageModel.rowsPerPage=100",
       "[æ¿åºæ¡è³¼ç¶²/è²¡ç©åºç§/æ¨ç§] é£ç·å¤±æï¼500 Server Error: Internal Server Error for url: https://web.pcc.gov.tw/opas/arpam/public/readArpam?searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F04&searchEndNoticeDate=2026%2F12%2F14&pageModel.rowsPerPage=100"
+    ],
+    "line": "無推播（0 筆）"
+  },
+  "2026-12-15": {
+    "date": "2026-12-15",
+    "sources": {},
+    "total_new": 0,
+    "total_pushed": 0,
+    "errors": [
+      "[æ¿åºæ¡è³¼ç¶²/è²¡ç©åºç§/åºç§] é£ç·å¤±æï¼500 Server Error: Internal Server Error for url: https://web.pcc.gov.tw/opas/arpam/public/readArpam?searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F05&searchEndNoticeDate=2026%2F12%2F15&pageModel.rowsPerPage=100",
+      "[æ¿åºæ¡è³¼ç¶²/è²¡ç©åºç§/æ¨ç§] é£ç·å¤±æï¼500 Server Error: Internal Server Error for url: https://web.pcc.gov.tw/opas/arpam/public/readArpam?searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F05&searchEndNoticeDate=2026%2F12%2F15&pageModel.rowsPerPage=100"
     ],
     "line": "無推播（0 筆）"
   }
