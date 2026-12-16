@@ -559,6 +559,27 @@ def _pcc_waf_blocked(r: requests.Response) -> bool:
     return "Web Page Blocked" in r.text or "The URL you requested has been blocked" in r.text
 
 
+PCC_CACHE_DIR = Path(__file__).parent / "pcc_cache"
+PCC_CACHE_KEYS = {"出租": "rent", "標租": "lease"}
+
+def _pcc_cached_html(keyword: str) -> str | None:
+    """Make.com 先代抓 PCC 查詢結果頁，存成 pcc_cache/YYYY-MM-DD_HHmm_rent.html／_lease.html 再觸發 workflow
+    （GitHub Actions 的雲端 IP 從 2026-11-19 起被 PCC 防火牆封鎖）。
+    有今天或昨天（台灣與 UTC 日期可能差一天）的檔案就直接解析，不連 PCC。"""
+    key = PCC_CACHE_KEYS.get(keyword)
+    if not key:
+        return None
+    # 檔名可帶時分（YYYY-MM-DD_HHmm_rent.html），同一天重跑不會撞名；取最新一份
+    for d in (date.today() + timedelta(days=1), date.today(), date.today() - timedelta(days=1)):
+        files = sorted(PCC_CACHE_DIR.glob(f"{d.isoformat()}*_{key}.html"))
+        if files:
+            f = files[-1]
+            log.info(f"  [政府採購網/財物出租/{keyword}] 使用 Make 代抓的 {f.name}")
+            return f.read_text(encoding="utf-8", errors="replace")
+    log.info(f"  [政府採購網/財物出租/{keyword}] 沒有 Make 代抓的檔案，改為直連 PCC")
+    return None
+
+
 _ARPAM_DEBUGGED = False
 
 def _arpam_debug(keyword: str, start: str, end: str):
@@ -626,27 +647,33 @@ def _arpam_fetch_keyword(keyword: str, start: str, end: str) -> list[dict]:
         f"&searchEndNoticeDate={end.replace('/', '%2F')}"
         f"&pageModel.rowsPerPage=100"
     )
-    try:
-        sess = _pcc_session()
-        r = sess.get(URL, timeout=30, verify=False,
-                     headers={"Referer": f"{BASE}/opas/arpam/public/readArpam", "Sec-Fetch-Site": "same-origin"})
-        # 此站回應一律為 UTF-8；r.apparent_encoding 對中文內容偶爾誤判成其他編碼，
-        # 會讓同一筆案子在不同次抓取產生亂碼標題，連帶讓 item_key() 去重比對失效
-        # （亂碼版與正常版視為兩筆不同案子）。固定寫死，不再猜測。
-        r.encoding = "utf-8"
-        if _pcc_waf_blocked(r):
-            raise PccBlocked(f"被 PCC 防火牆（WAF）擋下 HTTP {r.status_code}"
-                             f"（{'經 PCC_PROXY' if os.getenv('PCC_PROXY') else '直連，雲端 IP 可能被封鎖'}）")
-        r.raise_for_status()
-    except PccBlocked:
-        raise
-    except Exception as e:
-        log.warning(f"  [政府採購網/財物出租/{keyword}] 連線失敗：{e}")
-        if DRY_RUN:
-            _arpam_debug(keyword, start, end)
-        return []
+    html = _pcc_cached_html(keyword)
+    if html is not None:
+        if "Web Page Blocked" in html or "The URL you requested has been blocked" in html:
+            raise PccBlocked("Make 抓回來的也是 PCC 防火牆（WAF）封鎖頁，Make 的 IP 也被擋")
+    else:
+        try:
+            sess = _pcc_session()
+            r = sess.get(URL, timeout=30, verify=False,
+                         headers={"Referer": f"{BASE}/opas/arpam/public/readArpam", "Sec-Fetch-Site": "same-origin"})
+            # 此站回應一律為 UTF-8；r.apparent_encoding 對中文內容偶爾誤判成其他編碼，
+            # 會讓同一筆案子在不同次抓取產生亂碼標題，連帶讓 item_key() 去重比對失效
+            # （亂碼版與正常版視為兩筆不同案子）。固定寫死，不再猜測。
+            r.encoding = "utf-8"
+            if _pcc_waf_blocked(r):
+                raise PccBlocked(f"被 PCC 防火牆（WAF）擋下 HTTP {r.status_code}"
+                                 f"（{'經 PCC_PROXY' if os.getenv('PCC_PROXY') else '直連，雲端 IP 可能被封鎖'}）")
+            r.raise_for_status()
+        except PccBlocked:
+            raise
+        except Exception as e:
+            log.warning(f"  [政府採購網/財物出租/{keyword}] 連線失敗：{e}")
+            if DRY_RUN:
+                _arpam_debug(keyword, start, end)
+            return []
+        html = r.text
 
-    soup  = BeautifulSoup(r.text, "lxml")
+    soup  = BeautifulSoup(html, "lxml")
     items = []
 
     table = soup.find("table", id="displayTagTableId")
@@ -699,16 +726,17 @@ def parse_pcc() -> list[dict]:
     end   = today.strftime("%Y/%m/%d")
 
     all_items: list[dict] = []
+    blocked: PccBlocked | None = None
     for kw in ["出租", "標租"]:
         try:
             all_items.extend(_arpam_fetch_keyword(kw, start, end))
         except PccBlocked as e:
-            log.warning(f"  [政府採購網/財物出租/{kw}] ❌ {e}；其餘關鍵字略過")
+            log.warning(f"  [政府採購網/財物出租/{kw}] ❌ {e}")
             if DRY_RUN:
                 _arpam_debug(kw, start, end)
-            if not all_items:
-                raise   # 讓每日摘要顯示「⚠️ 被 PCC 防火牆擋下」，而不是看起來正常的「共 0 筆」
-            break
+            blocked = e
+    if blocked and not all_items:
+        raise blocked   # 讓每日摘要顯示「⚠️ 被 PCC 防火牆擋下」，而不是看起來正常的「共 0 筆」
 
     # 按案號＋案名去重（兩個 keyword 查詢可能重疊）
     seen: set[str] = set()
