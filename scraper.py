@@ -560,6 +560,7 @@ def _pcc_waf_blocked(r: requests.Response) -> bool:
 
 
 PCC_CACHE_DIR = Path(__file__).parent / "pcc_cache"
+PCC_WARNINGS: list[str] = []   # 本次執行的截斷等警告，會顯示在每日摘要
 PCC_CACHE_KEYS = {"出租": "rent", "標租": "lease"}
 
 def _pcc_cached_html(keyword: str) -> str | None:
@@ -714,6 +715,15 @@ def _arpam_fetch_keyword(keyword: str, start: str, end: str) -> list[dict]:
         items = parse_with_claude_fallback(soup.get_text("\n")[:8000], "政府採購網", BASE)
 
     log.info(f"  [政府採購網/財物出租/{keyword}] {len(items)} 筆")
+
+    # 網頁寫「共有 N 筆資料」；超過每頁筆數（rowsPerPage）時，較舊的案子會被截掉
+    m_total = re.search(r"共有\s*<span[^>]*>\s*(\d+)\s*</span>\s*筆", html)
+    if m_total and int(m_total.group(1)) > len(items):
+        total = int(m_total.group(1))
+        msg = (f"只取得 {len(items)}/{total} 筆，較舊的 {total - len(items)} 筆被每頁上限截掉"
+               f"（Make 網址的 pageModel.rowsPerPage 要調大，或縮短查詢天數）")
+        log.warning(f"  [政府採購網/財物出租/{keyword}] ⚠️ {msg}")
+        PCC_WARNINGS.append(f"{keyword}：{msg}")
     return items
 
 
@@ -1754,6 +1764,9 @@ def main():
         else:
             status = "✅ 無新增"
         print(f"  {name:22s}  共{len(d['all']):3d}筆  {status}")
+        if name == "政府採購網":
+            for w in PCC_WARNINGS:
+                print(f"       ⚠️ {w}")
         for item in d["notify"][:3]:
             print(f"       ▸ {item.get('title','')[:55]}")
     print(f"{'='*60}")
