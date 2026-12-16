@@ -492,31 +492,31 @@
       "id": "1",
       "title": "新北市新店區安德段923、928、929及930地號部分土地公開招租",
       "date": "",
-      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjQzODE="
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0Mjc0OTI="
     },
     {
       "id": "2",
       "title": "116年公館場、雙溪場淤泥處理廠委外操作維護勞務採購(開口契約含數量及年度擴充)",
       "date": "",
-      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjQzNzE="
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjQzODE="
     },
     {
       "id": "3",
       "title": "單突緣單承口套筒財物採購",
       "date": "",
-      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjI5Nzg="
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjQzNzE="
     },
     {
       "id": "4",
       "title": "116年陽明分處換表作業勞務採購(開口契約含數量擴充)",
       "date": "",
-      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjA0Mjc="
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjI5Nzg="
     },
     {
       "id": "5",
       "title": "116年北區分處換表作業勞務採購(開口契約含數量擴充)",
       "date": "",
-      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjA0MTI="
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjA0Mjc="
     },
     {
       "id": "6",
@@ -558,7 +558,7 @@
       "id": "12",
       "title": "延性鑄鐵直管及管件財物採購(開口契約含後續擴充)",
       "date": "",
-      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MTYzNTQ="
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MTE0MTU="
     },
     {
       "id": "14",
@@ -1204,6 +1204,12 @@
       "title": "瑠公管理處 115 年度第 9 批 (10戶) 農田水利非事業用不動產公開標租案",
       "date": "2026-11-05",
       "url": "https://www.ialgo.nat.gov.tw/news/NewsPage3?a=10010&c=&sdate=&edate=&q=&p=1&id=30155"
+    },
+    {
+      "id": "",
+      "title": "瑠公管理處 115 年度第 8 批農田水利非事業用不動產公開標租開標結果 (115.12.2開標)",
+      "date": "2026-12-15",
+      "url": "https://www.ialgo.nat.gov.tw/news/NewsPage3?a=10010&c=&sdate=&edate=&q=&p=1&id=30650"
     }
   ],
   "台北市財政局": [
@@ -1322,6 +1328,12 @@
       "title": "第2次公開標租臺北市中正區中華路2段409巷5弄4號等18戶市有不動產",
       "date": "115-09-14",
       "url": "https://dof.gov.taipei/News_Content.aspx?n=DBCAF43864F42187&sms=148C417C1585EF00&s=DB21D3BE55E22CA5"
+    },
+    {
+      "id": "",
+      "title": "公開標租臺北市北投區明德路308號市有不動產",
+      "date": "2026-12-15",
+      "url": "https://dof.gov.taipei/News_Content.aspx?n=DBCAF43864F42187&sms=148C417C1585EF00&s=3650CFFABA3B6D56"
     }
   ],
   "國家住宅及都市更新中心": [
@@ -1870,6 +1882,30 @@
     {
       "id": "案號115A-078",
       "title": "116-118年度嘉義市西區「友忠好室」社會住宅物業管理委託專業服務案",
+      "date": "2026-12-15",
+      "url": "https://www.hurc.org.tw/hurc/procurement"
+    },
+    {
+      "id": "案號115A-065-1",
+      "title": "116-118年度南投縣埔里鎮「公誠安居」社會住宅物業管理委託專業服務案",
+      "date": "2026-12-16",
+      "url": "https://www.hurc.org.tw/hurc/procurement"
+    },
+    {
+      "id": "案號115A-079",
+      "title": "116-118年度新北市鶯歌區鶯陶安居社會住宅建物維護修繕及巡檢委託服務案",
+      "date": "2026-12-16",
+      "url": "https://www.hurc.org.tw/hurc/procurement"
+    },
+    {
+      "id": "案號115A-071-1",
+      "title": "116-118年度新北市板橋區「江翠好室」及「玫瑰好室」社會住宅建物維護修繕及巡檢委託服務案",
+      "date": "2026-12-16",
+      "url": "https://www.hurc.org.tw/hurc/procurement"
+    },
+    {
+      "id": "案號115B-036-3",
+      "title": "鳳誠安居A社會住宅店鋪招標(115年第1批)",
       "date": "2026-12-15",
       "url": "https://www.hurc.org.tw/hurc/procurement"
     }
@@ -3828,42 +3864,6 @@
   "Google Alerts": [
     {
       "id": "",
-      "title": "花蓮縣花蓮市民心段179地號土地公開標租案 - 標案軍師",
-      "date": "2026-10-11",
-      "url": "https://qbid.bluesign.com.tw/tenders/FAR-1-70018170"
-    },
-    {
-      "id": "",
-      "title": "臺北市公有幸安市場公開標租攤位一覽表",
-      "date": "2026-10-12",
-      "url": "https://www-ws.gov.taipei/Download.ashx?u=LzAwMS9VcGxvYWQvNDA3L3JlbGZpbGUvNTMxOTYvOTcxNjg3MS9kODQ1ZDBmYy1hMzkwLTRhZTEtOTc1Yi0yYmJhYmIyOThmYWQucGRm&n=5YWs5ZGK6ZmE5Lu2LeWFrOmWi%2Baomeenn%2BS4gOimveihqCjlubjlrokxRjPjgIE344CBMTXjgIEyMOOAgTIz44CBMjnjgIEzMOaomeennykucGRm&icon=..pdf"
-    },
-    {
-      "id": "",
-      "title": "臺東縣警察局長宿舍」第三次公開標租案，歡迎踴躍參與投標",
-      "date": "2026-10-12",
-      "url": "https://finance.taitung.gov.tw/News_Content.aspx?n=13600&sms=12738&s=150005"
-    },
-    {
-      "id": "",
-      "title": "彰化臺鐵舊宿舍群洞洞屋等3棟經營管理公開標租案",
-      "date": "2026-10-12",
-      "url": "https://tenders.ttcs.com.tw/t/FAR-1-70023883/"
-    },
-    {
-      "id": "",
-      "title": "公告停止辦理「115年度臺南市歸仁區保西國民小學設置太陽光電發電系統公開標租案」招標作業。",
-      "date": "2026-10-12",
-      "url": "https://www.bsps.tn.edu.tw/modules/school/index.php?department_id=5&zone_id=0&page_id=43&content_id=179&type=news&from_op=school_department_show"
-    },
-    {
-      "id": "",
-      "title": "健全市地重劃區公共設施管理維護機制臺南推動自辦市地重劃管理維護自治條例 - 蕃新聞",
-      "date": "2026-10-12",
-      "url": "https://n.yam.com/Article/20261012607645"
-    },
-    {
-      "id": "",
       "title": "臺東縣警察局長宿舍」第三次公開標租案，歡迎踴躍參與投標 - 台東縣政府",
       "date": "2026-10-12",
       "url": "https://www.taitung.gov.tw/News_Content.aspx?n=13371&sms=12651&s=150005"
@@ -5625,6 +5625,42 @@
       "title": "【標租公告】臺北校區之【五育樓A6櫃位(案號 - 總務處",
       "date": "2026-12-14",
       "url": "https://gen.ntub.edu.tw/p/406-1009-121457,r20.php?Lang=zh-tw"
+    },
+    {
+      "id": "",
+      "title": "合宜宅變移工宿舍台糖挨轟公然說謊 - Yahoo新聞",
+      "date": "2026-12-15",
+      "url": "https://tw.news.yahoo.com/%E5%90%88%E5%AE%9C%E5%AE%85%E8%AE%8A%E7%A7%BB%E5%B7%A5%E5%AE%BF%E8%88%8D-%E5%8F%B0%E7%B3%96%E6%8C%A8%E8%BD%9F%E5%85%AC%E7%84%B6%E8%AA%AA%E8%AC%8A-201000819.html"
+    },
+    {
+      "id": "",
+      "title": "臺北市政府財政局公開標租「臺北市北投區明德路308號」市有不動產，竭誠歡迎踴躍投標 - 台北市政府",
+      "date": "2026-12-15",
+      "url": "https://www.gov.taipei/News_Content.aspx?n=D0042A87C2F0270A&sms=78D644F2755ACCAA&s=016341151F2105E3"
+    },
+    {
+      "id": "",
+      "title": "《政治》合宜宅變移工宿舍台糖挨轟公然說謊 - 富聯網",
+      "date": "2026-12-15",
+      "url": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=6391914001&PU=0010"
+    },
+    {
+      "id": "",
+      "title": "本家「小吃部、理髮部及百貨部」116 至117 年度國有房地場地委外經營公開標租案（第1次流標 ...",
+      "date": "2026-12-15",
+      "url": "https://www.vac.gov.tw/vac_home/kaohsiung/cp-811-208227-212.html"
+    },
+    {
+      "id": "",
+      "title": "臺中管理處公告標租115年度第9批農田水利非事業用不動產共3標，請踴躍參加投標。",
+      "date": "2026-12-15",
+      "url": "https://www.iatch.nat.gov.tw/news/Articles?a=10353&id=30637"
+    },
+    {
+      "id": "",
+      "title": "招標公告-標租坐落本鄉中林路179號(公有零售市場一、二樓建築物)公告",
+      "date": "2026-12-14",
+      "url": "https://www.pthg.gov.tw/townlbt/News_Content.aspx?n=0238E48C1F556221&s=317042ABFA9B7982"
     }
   ],
   "國防部政治作戰局": [
@@ -6886,6 +6922,12 @@
       "title": "本行網路銀行金融XML憑證服務115年12月15日17:00~19:30系統維護公告",
       "date": "",
       "url": "https://www.landbank.com.tw/Bulletin/Detail/6d94fca0-6c67-4910-9564-b51c0015fdfc?code=H400"
+    },
+    {
+      "id": "",
+      "title": "中華電信將於115年12月15日(星期二)18:30起至21：30進行系統維護作業，本行個人網路銀行及行動銀行於作業期間將無法進行中華電信之SIM卡認證相關功能，敬請稍後再試。",
+      "date": "",
+      "url": "https://www.landbank.com.tw/Bulletin/Detail/bcbbb03a-361a-410c-ae6a-b52100666c8e?code=H400"
     }
   ],
   "台北市都市更新處": [
@@ -7086,6 +7128,12 @@
       "title": "(pdf 檔)",
       "date": "2026-12-07",
       "url": "https://www-ws.gov.taipei/Download.ashx?u=LzAwMS9VcGxvYWQvNDU5L3JlbGZpbGUvMTAxNzMvOTc1Mjg5NC9iNjMxNzU2MS0zNDMwLTRiZjktYTM2OC03M2JlODJjYjA1MWYucGRm&n=MTE25bm05bqm6Ie65YyX5biC5Y%2bD6IiH5byP6aCQ566X5o%2bQ5qGI6Kqq5piO5pyD5pqo5L2P5rCR5aSn5pyD6L6m55CG6LOH6KiK5LiA6Ka96KGoLnBkZg%3d%3d&icon=.pdf"
+    },
+    {
+      "id": "",
+      "title": "116年臺北市老人健康檢查宣導",
+      "date": "2026-12-15",
+      "url": "https://uro.gov.taipei/News_Content.aspx?n=3ADF6474408DA0C5&sms=78D644F2755ACCAA&s=5CC30C87214169E6"
     }
   ],
   "_watch": {
