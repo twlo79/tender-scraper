@@ -122,17 +122,8 @@
 
 ### 政府採購網由 Make 代抓（2026-12 起）
 
-2026-11-19 起，政府採購網的防火牆（WAF）封鎖 GitHub Actions 的雲端 IP，回 500「Web Page Blocked!」。
-改由 Make 先抓查詢結果頁，存進 repo 的 `pcc_cache/`，再觸發 `daily.yml`：
-
-1. HTTP GET（兩次，`searchAssetsName` 分別為 `出租`、`標租`）
-   `https://web.pcc.gov.tw/opas/arpam/public/readArpam?searchAssetsName=出租&searchBeginNoticeDate={{formatDate(addDays(now; -10); "YYYY/MM/DD")}}&searchEndNoticeDate={{formatDate(now; "YYYY/MM/DD")}}&pageModel.rowsPerPage=100`
-2. GitHub API `PUT /repos/twlo79/tender-scraper/contents/pcc_cache/{{formatDate(now; "YYYY-MM-DD_HHmm")}}_rent.html`（標租存成 `_lease.html`）
-   body：`{"message": "chore: pcc cache", "branch": "main", "content": "{{base64(<HTTP 模組>.data)}}"}`
-3. 照舊呼叫 `daily.yml` 的 workflow_dispatch
-
-`scraper.py` 會讀今天（或前後一天）最新的檔案；沒有檔案就照舊直連 PCC（在 Actions 上會被擋）。
-如果 Make 抓回來的也是封鎖頁，每日摘要會顯示「Make 的 IP 也被擋」。
+2026-11-19 起，政府採購網的防火牆封鎖 GitHub Actions 的雲端 IP。改由 Make 每天先抓查詢結果，
+存進 `pcc_cache/` 再觸發 `daily.yml`。完整設定步驟見 [docs/make-pcc-setup.md](docs/make-pcc-setup.md)。
 
 ---
 
