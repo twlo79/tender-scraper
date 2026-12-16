@@ -1592,6 +1592,8 @@ def build_line_messages(results: dict, run_time: str, original_date: str = "",
             lines.append(f"\n🆕 {name}：{len(notify)} 筆")
             for item in notify[:5]:
                 lines.append(f"  ▸ {item.get('title', '')[:40]}")
+            if len(notify) > 5:
+                lines.append(f"  …另 {len(notify) - 5} 筆，見下方卡片")
     if watch:
         lines += _watch_summary_lines(watch)
     lines.append("\n⚠️ 免責聲明：本通知由自動爬蟲產生，資料僅供參考，請以各機關官方公告為準。")
@@ -1603,38 +1605,43 @@ def build_line_messages(results: dict, run_time: str, original_date: str = "",
         new_items = results.get(name, {}).get("notify", [])
         if not new_items: continue
 
-        body_contents = []
-        for item in new_items[:10]:
-            title = item.get("title", "（無標題）")[:60]
-            dt    = item.get("date", "")
-            url   = item.get("url", src["url"])
-            if not url or not url.startswith("http"):
-                url = src["url"]
+        # 每張卡片最多 10 筆，超過就分成多張卡片放進 carousel（以前只顯示前 10 筆，後面的被截掉）
+        PER_BUBBLE = 10
+        chunks = [new_items[i:i + PER_BUBBLE] for i in range(0, len(new_items), PER_BUBBLE)][:12]
+        bubbles = []
+        for ci, chunk in enumerate(chunks):
+            body_contents = []
+            for item in chunk:
+                title = item.get("title", "（無標題）")[:60]
+                dt    = item.get("date", "")
+                url   = item.get("url", src["url"])
+                if not url or not url.startswith("http"):
+                    url = src["url"]
 
-            title_obj = {"type": "text", "text": f"🔗 {title}", "size": "sm", "color": "#1d4ed8", "wrap": True}
-            row = {
-                "type": "box", "layout": "vertical", "margin": "md",
-                "action": {"type": "uri", "uri": url},
-                "contents": [title_obj],
-            }
-            if dt:
-                row["contents"].append({"type": "text", "text": f"📅 {dt}", "size": "xs", "color": "#9ca3af", "margin": "xs"})
-            body_contents.append(row)
-            body_contents.append({"type": "separator", "margin": "md", "color": "#f3f4f6"})
+                title_obj = {"type": "text", "text": f"🔗 {title}", "size": "sm", "color": "#1d4ed8", "wrap": True}
+                row = {
+                    "type": "box", "layout": "vertical", "margin": "md",
+                    "action": {"type": "uri", "uri": url},
+                    "contents": [title_obj],
+                }
+                if dt:
+                    row["contents"].append({"type": "text", "text": f"📅 {dt}", "size": "xs", "color": "#9ca3af", "margin": "xs"})
+                body_contents.append(row)
+                body_contents.append({"type": "separator", "margin": "md", "color": "#f3f4f6"})
 
-        if body_contents and body_contents[-1].get("type") == "separator":
-            body_contents.pop()
+            if body_contents and body_contents[-1].get("type") == "separator":
+                body_contents.pop()
 
-        messages.append({
-            "type": "flex",
-            "altText": f"🆕 {name}：{len(new_items)} 筆新標案",
-            "contents": {
+            sub = f"近期新增 {len(new_items)} 筆"
+            if len(chunks) > 1:
+                sub += f"（{ci + 1}/{len(chunks)}，往右滑看更多）"
+            bubbles.append({
                 "type": "bubble",
                 "header": {
                     "type": "box", "layout": "vertical", "backgroundColor": "#1d4ed8", "paddingAll": "16px",
                     "contents": [
                         {"type": "text", "text": name, "color": "#ffffff", "weight": "bold", "size": "md"},
-                        {"type": "text", "text": f"近期新增 {len(new_items)} 筆", "color": "#bfdbfe", "size": "sm", "margin": "xs"},
+                        {"type": "text", "text": sub, "color": "#bfdbfe", "size": "sm", "margin": "xs", "wrap": True},
                     ],
                 },
                 "body": {"type": "box", "layout": "vertical", "paddingAll": "16px", "contents": body_contents},
@@ -1643,7 +1650,12 @@ def build_line_messages(results: dict, run_time: str, original_date: str = "",
                     "contents": [{"type": "button", "style": "link", "color": "#1d4ed8", "height": "sm",
                                   "action": {"type": "uri", "label": "前往原始網頁", "uri": src["url"]}}],
                 },
-            },
+            })
+
+        messages.append({
+            "type": "flex",
+            "altText": f"🆕 {name}：{len(new_items)} 筆新標案",
+            "contents": bubbles[0] if len(bubbles) == 1 else {"type": "carousel", "contents": bubbles},
         })
 
     if watch:

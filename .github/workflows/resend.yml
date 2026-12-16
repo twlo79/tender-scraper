@@ -1,0 +1,31 @@
+name: 重新推播 LINE
+
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: 'sent_log 的 key，例如 2026-12-16 11:55（留空＝今天最新一筆）'
+        type: string
+        default: ''
+      skip:
+        description: '每個來源跳過前 N 筆（只補發後面被截掉的，0＝全部重送）'
+        type: string
+        default: '0'
+
+jobs:
+  resend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests beautifulsoup4 lxml
+      - name: 重新推播
+        run: python resend.py "${{ inputs.key }}" --skip "${{ inputs.skip }}"
+        env:
+          LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
+          GITHUB_TOKEN:       ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO:        ${{ github.repository }}
