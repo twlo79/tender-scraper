@@ -515,6 +515,50 @@ def parse_fnp() -> list[dict]:
     return all_items
 
 
+class PccBlocked(RuntimeError):
+    """PCC 回傳 WAF 封鎖頁（2026-11-19 起 GitHub Actions 的 IP 全部被擋，回 500 + "Web Page Blocked!"）。"""
+
+
+PCC_HEADERS = {
+    # 完整的瀏覽器標頭：舊版 UA 少了 "(KHTML, like Gecko)"，也沒有 Sec-Fetch-*，容易被 WAF 的 bot 特徵碼命中
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                  "Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+    "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8,en;q=0.7",
+    "Accept-Encoding": "gzip, deflate",
+    "Connection": "keep-alive",
+    "Upgrade-Insecure-Requests": "1",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "none",
+    "Sec-Fetch-User": "?1",
+}
+
+_PCC_SESS: requests.Session | None = None
+
+def _pcc_session() -> requests.Session:
+    """同一次執行共用一個 session：先開查詢頁拿 cookie，之後的查詢帶 Referer，模擬真人操作。
+    設了環境變數 PCC_PROXY（例如 http://user:pass@host:port，需為台灣／非雲端 IP）就只有 PCC 走這個 proxy。"""
+    global _PCC_SESS
+    if _PCC_SESS is None:
+        _PCC_SESS = requests.Session()
+        _PCC_SESS.headers.update(PCC_HEADERS)
+        proxy = os.getenv("PCC_PROXY", "").strip()
+        if proxy:
+            _PCC_SESS.proxies.update({"http": proxy, "https": proxy})
+            log.info("  [政府採購網] 經由 PCC_PROXY 連線")
+        try:
+            _PCC_SESS.get("https://web.pcc.gov.tw/opas/arpam/public/readArpam", timeout=30, verify=False)
+        except Exception as e:
+            log.info(f"  [政府採購網] 預先開啟查詢頁失敗（不影響後續）：{e}")
+    return _PCC_SESS
+
+
+def _pcc_waf_blocked(r: requests.Response) -> bool:
+    # 封鎖頁約 38KB，標記字串在大段內嵌 CSS 之後，所以要搜全文
+    return "Web Page Blocked" in r.text or "The URL you requested has been blocked" in r.text
+
+
 _ARPAM_DEBUGGED = False
 
 def _arpam_debug(keyword: str, start: str, end: str):
@@ -539,10 +583,10 @@ def _arpam_debug(keyword: str, start: str, end: str):
         ("舊入口 prkms 首頁",     "https://web.pcc.gov.tw/prkms/tender/common/basic/readTenderBasic"),
     ]
     log.info("  [PCC DEBUG] ===== 政府採購網診斷開始 =====")
-    sess = requests.Session()
+    sess = _pcc_session()
     for label, url in variants:
         try:
-            r = sess.get(url, headers=HTTP_HEADERS, timeout=30, verify=False)
+            r = sess.get(url, timeout=30, verify=False)
             r.encoding = "utf-8"
             soup = BeautifulSoup(r.text, "lxml")
             title = soup.title.get_text(strip=True) if soup.title else ""
@@ -583,12 +627,19 @@ def _arpam_fetch_keyword(keyword: str, start: str, end: str) -> list[dict]:
         f"&pageModel.rowsPerPage=100"
     )
     try:
-        r = requests.get(URL, headers=HTTP_HEADERS, timeout=30, verify=False)
-        r.raise_for_status()
+        sess = _pcc_session()
+        r = sess.get(URL, timeout=30, verify=False,
+                     headers={"Referer": f"{BASE}/opas/arpam/public/readArpam", "Sec-Fetch-Site": "same-origin"})
         # 此站回應一律為 UTF-8；r.apparent_encoding 對中文內容偶爾誤判成其他編碼，
         # 會讓同一筆案子在不同次抓取產生亂碼標題，連帶讓 item_key() 去重比對失效
         # （亂碼版與正常版視為兩筆不同案子）。固定寫死，不再猜測。
         r.encoding = "utf-8"
+        if _pcc_waf_blocked(r):
+            raise PccBlocked(f"被 PCC 防火牆（WAF）擋下 HTTP {r.status_code}"
+                             f"（{'經 PCC_PROXY' if os.getenv('PCC_PROXY') else '直連，雲端 IP 可能被封鎖'}）")
+        r.raise_for_status()
+    except PccBlocked:
+        raise
     except Exception as e:
         log.warning(f"  [政府採購網/財物出租/{keyword}] 連線失敗：{e}")
         if DRY_RUN:
@@ -642,12 +693,22 @@ def _arpam_fetch_keyword(keyword: str, start: str, end: str) -> list[dict]:
 def parse_pcc() -> list[dict]:
     """政府採購網「財物出租查詢」：以「出租」和「標租」為關鍵字查詢近 ±10 天公告，合併去重。"""
     today = date.today()
-    start = (today - timedelta(days=DATE_WINDOW_DAYS)).strftime("%Y/%m/%d")
+    # PCC_BACKFILL_DAYS：來源中斷後補抓用（例如 30），只放寬查詢區間；推播仍受 DATE_WINDOW_DAYS 日期窗限制
+    back  = max(DATE_WINDOW_DAYS, int(os.getenv("PCC_BACKFILL_DAYS", "0") or 0))
+    start = (today - timedelta(days=back)).strftime("%Y/%m/%d")
     end   = today.strftime("%Y/%m/%d")
 
     all_items: list[dict] = []
     for kw in ["出租", "標租"]:
-        all_items.extend(_arpam_fetch_keyword(kw, start, end))
+        try:
+            all_items.extend(_arpam_fetch_keyword(kw, start, end))
+        except PccBlocked as e:
+            log.warning(f"  [政府採購網/財物出租/{kw}] ❌ {e}；其餘關鍵字略過")
+            if DRY_RUN:
+                _arpam_debug(kw, start, end)
+            if not all_items:
+                raise   # 讓每日摘要顯示「⚠️ 被 PCC 防火牆擋下」，而不是看起來正常的「共 0 筆」
+            break
 
     # 按案號＋案名去重（兩個 keyword 查詢可能重疊）
     seen: set[str] = set()
@@ -1616,9 +1677,12 @@ def main():
             items        = src["fn"]()
             new_items    = find_new_items(name, items, state)
             skip_filters = src.get("skip_global_filter", False)
+            window       = DATE_WINDOW_DAYS
+            if name == "政府採購網":   # 補抓時日期窗跟著放寬，否則中斷期間的案子會被日期窗擋掉
+                window = max(window, int(os.getenv("PCC_BACKFILL_DAYS", "0") or 0))
             notify_items = [
                 i for i in new_items
-                if (skip_filters or passes_filters(i)) and is_within_date_window(i)
+                if (skip_filters or passes_filters(i)) and is_within_date_window(i, window)
             ]
             results[name] = {"all": items, "new": new_items, "notify": notify_items, "error": None}
             log.info(f"  → 共 {len(items)} 筆，新增 {len(new_items)} 筆，推播 {len(notify_items)} 筆")

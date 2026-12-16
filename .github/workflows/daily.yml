@@ -7,13 +7,18 @@ on:
         description: 'Dry run（不推播 LINE、不寫 state/sent_log）'
         type: boolean
         default: false
+      pcc_backfill_days:
+        description: '政府採購網補抓天數（0＝不補抓；中斷後可設 30）'
+        type: string
+        default: '0'
 
 permissions:
   contents: write           # 允許 workflow 將 state.json commit 回 main
 
 jobs:
   scrape:
-    runs-on: ubuntu-latest
+    # 政府採購網等政府網站封鎖雲端 IP：設 repo variable RUNNER=self-hosted 即改在自架 runner（台灣 IP）執行
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
@@ -21,7 +26,7 @@ jobs:
       - name: Checkout main
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}   # Make.com 以 ref=main 觸發；手動觸發分支時可直接 dry-run 測試該分支
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -41,6 +46,8 @@ jobs:
           ANXING_URL:          ${{ secrets.ANXING_URL }}
           ANXING_KEY:          ${{ secrets.ANXING_KEY }}
           DRY_RUN: ${{ inputs.dry_run }}
+          PCC_PROXY:          ${{ secrets.PCC_PROXY }}
+          PCC_BACKFILL_DAYS:  ${{ inputs.pcc_backfill_days }}
 
       - name: 寫入 Job Summary（供人工或 Claude Code 自動 QA 閱讀）
         if: always()
