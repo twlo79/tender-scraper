@@ -3,9 +3,14 @@
 重播指定日期的 LINE 推播內容。
 
 用法：
-  python resend.py               # 重播今天最新一筆記錄
-  python resend.py 2026-06-03    # 重播指定日期最新一筆記錄
-  python resend.py list          # 列出所有可重播的記錄
+  python resend.py                          # 重播今天最新一筆記錄
+  python resend.py 2026-06-03               # 重播指定日期最新一筆記錄
+  python resend.py "2026-12-16 11:55"       # 重播指定那一次執行
+  python resend.py "2026-12-16 11:55" --skip 10
+        # 每個來源跳過前 10 筆，只補發後面的（舊版 LINE 卡片只顯示前 10 筆時用）
+  python resend.py list                     # 列出所有可重播的記錄
+
+sent_log 只存標題；網址和日期會從 state.json 用標題找回來，找不到就連到來源首頁。
 """
 
 import json
@@ -16,7 +21,7 @@ from datetime import date
 SCRIPT_DIR = Path(__file__).parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
-from scraper import SENT_LOG_FILE, build_line_messages, push_in_batches
+from scraper import SENT_LOG_FILE, STATE_FILE, SOURCES, build_line_messages, push_in_batches, load_state
 import logging
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
@@ -39,8 +44,8 @@ def main():
     if arg == "list":
         print("\n可重播的記錄：")
         for key, entry in sorted(log_data.items(), reverse=True):
-            total = sum(len(v) for v in entry.values())
-            print(f"  {key}  （{total} 筆）")
+            total = entry.get("_summary", {}).get("total_notify", 0)
+            print(f"  {key}  （推播 {total} 筆）")
         return
 
     # 找符合日期的最新記錄
@@ -61,11 +66,24 @@ def main():
     original_date = key[:10].replace("-", "/")
     run_time = key[11:] if len(key) > 10 else ""
 
+    skip = 0
+    if "--skip" in sys.argv:
+        skip = int(sys.argv[sys.argv.index("--skip") + 1])
+
     entry = log_data[key]
-    results = {
-        name: {"all": items, "new": items, "notify": items, "error": None}
-        for name, items in entry.items()
-    }
+    state = load_state()
+    results = {}
+    for name, v in entry.items():
+        if name == "_summary" or not isinstance(v, dict):
+            continue
+        titles = v.get("items", [])[skip:] if v.get("notify") else []
+        by_title = {r.get("title"): r for r in state.get(name, []) if isinstance(r, dict)}
+        items = []
+        for t in titles:
+            r = by_title.get(t, {})
+            items.append({"title": t, "date": r.get("date", ""), "url": r.get("url", "")})
+        results[name] = {"all": items, "new": items, "notify": items, "error": None}
+    log.info("補發：" + "、".join(f"{n} {len(r['notify'])} 筆" for n, r in results.items() if r["notify"]))
 
     messages = build_line_messages(results, run_time, original_date=f"{original_date}（重新推播）")
     if messages:
