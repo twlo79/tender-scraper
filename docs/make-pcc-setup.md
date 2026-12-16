@@ -44,11 +44,12 @@ Make 右上角頭像 → Profile → Time zone 設為 **Asia/Taipei**，這樣 `
 ### 模組 1：HTTP › Make a request（GET 出租）
 | 欄位 | 值 |
 |---|---|
-| URL | `https://web.pcc.gov.tw/opas/arpam/public/readArpam?searchAssetsName=出租&searchBeginNoticeDate={{formatDate(addDays(now; -10); "YYYY/MM/DD")}}&searchEndNoticeDate={{formatDate(now; "YYYY/MM/DD")}}&pageModel.rowsPerPage=100` |
+| URL | `https://web.pcc.gov.tw/opas/arpam/public/readArpam?searchAssetsName=出租&searchBeginNoticeDate={{formatDate(addDays(now; -10); "YYYY/MM/DD")}}&searchEndNoticeDate={{formatDate(now; "YYYY/MM/DD")}}&pageModel.rowsPerPage=500` |
 | Method | GET |
 | Headers / Query parameters / Body | 都不填 |
 | Parse response | 開 |
 | Timeout | 40 |
+| 每頁筆數 | 網址用 `rowsPerPage=500`（2026-12-16 實測網站接受；100 會截斷 30 天補抓的結果） |
 | Return error if HTTP request fails | **關**（查詢失敗也繼續往下，爬蟲會自己判斷並回報） |
 
 ### 模組 2：JSON › Create JSON
