@@ -555,8 +555,8 @@ def _pcc_session() -> requests.Session:
 
 
 def _pcc_waf_blocked(r: requests.Response) -> bool:
-    head = r.text[:3000]
-    return "Web Page Blocked" in head or "The URL you requested has been blocked" in head
+    # 封鎖頁約 38KB，標記字串在大段內嵌 CSS 之後，所以要搜全文
+    return "Web Page Blocked" in r.text or "The URL you requested has been blocked" in r.text
 
 
 _ARPAM_DEBUGGED = False

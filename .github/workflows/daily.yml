@@ -17,7 +17,8 @@ permissions:
 
 jobs:
   scrape:
-    runs-on: ubuntu-latest
+    # 政府採購網等政府網站封鎖雲端 IP：設 repo variable RUNNER=self-hosted 即改在自架 runner（台灣 IP）執行
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
