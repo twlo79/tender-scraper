@@ -1,12 +1,4 @@
 {
-  "2026-11-18": {
-    "date": "2026-11-18",
-    "sources": {},
-    "total_new": 0,
-    "total_pushed": 0,
-    "errors": [],
-    "line": "無推播（0 筆）"
-  },
   "2026-11-19": {
     "date": "2026-11-19",
     "sources": {},
@@ -322,6 +314,16 @@
     "total_new": 0,
     "total_pushed": 0,
     "errors": [],
+    "line": "無推播（0 筆）"
+  },
+  "2026-12-19": {
+    "date": "2026-12-19",
+    "sources": {},
+    "total_new": 0,
+    "total_pushed": 0,
+    "errors": [
+      "â  ERP å¯å¥å¤±æ 400ï¼{\"error\":\"null value in column \\\"url\\\" of relation \\\"tender_feed\\\" violates not-null constraint\",\"received\":1}"
+    ],
     "line": "無推播（0 筆）"
   }
 }
