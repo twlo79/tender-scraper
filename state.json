@@ -504,31 +504,31 @@
       "id": "3",
       "title": "單突緣單承口套筒財物採購",
       "date": "",
-      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0Mjc0OTI="
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjQzODE="
     },
     {
       "id": "4",
       "title": "116年陽明分處換表作業勞務採購(開口契約含數量擴充)",
       "date": "",
-      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjQzODE="
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjQzNzE="
     },
     {
       "id": "5",
       "title": "116年北區分處換表作業勞務採購(開口契約含數量擴充)",
       "date": "",
-      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjQzNzE="
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjA0Njg="
     },
     {
       "id": "6",
       "title": "116年南區分處換表作業勞務採購(開口契約含數量擴充)",
       "date": "",
-      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjI5Nzg="
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MTk1MzI="
     },
     {
       "id": "7",
       "title": "116年西區分處換表作業勞務採購(開口契約含數量擴充)",
       "date": "",
-      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjA0Mjc="
+      "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MTE0MTU="
     },
     {
       "id": "8",
@@ -1060,6 +1060,18 @@
       "title": "【臺北營業分處】【土地出租】【新北市板橋區光華段568地號土地標租案】【115年12月14日~115年12月31日】",
       "date": "2026-12-14",
       "url": "https://www.railway.gov.tw/tra-tip-web/adr/rent-tender-1-detail?pk=6715&activePage=1"
+    },
+    {
+      "id": "",
+      "title": "【臺北營業分處】【停車場標租】【臺北市中正區成功段一小段126－1地號部分土地（臺北停12）】【115.12.22~116.1.7】",
+      "date": "2026-12-22",
+      "url": "https://www.railway.gov.tw/tra-tip-web/adr/rent-tender-1-detail?pk=6730&activePage=1"
+    },
+    {
+      "id": "",
+      "title": "【臺北營業分處】【停車場標租】【新北市永和區國光段268－274、780－787及789－798等25筆地號部分土地（永和停1）】【115.12.22~116.1.5】",
+      "date": "2026-12-22",
+      "url": "https://www.railway.gov.tw/tra-tip-web/adr/rent-tender-1-detail?pk=6729&activePage=1"
     }
   ],
   "新北市政府財政局": [],
@@ -1992,60 +2004,6 @@
   ],
   "政府採購網": [
     {
-      "id": "1150061299",
-      "title": "115年度第1次標租臺中市育賢二期好宅店鋪",
-      "date": "115/09/15",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70023600&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F09%2F15&searchEndNoticeDate=2026%2F09%2F25&pageModel.rowsPerPage=100"
-    },
-    {
-      "id": "11511060",
-      "title": "南岸農場第8耕區 (屏東縣潮州鎮崙新段39、40地號 ) 農地標租",
-      "date": "115/09/14",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70023950&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F10%2F14&searchEndNoticeDate=2026%2F10%2F24&pageModel.rowsPerPage=100"
-    },
-    {
-      "id": "1150813-R-Y",
-      "title": "電動機車能源交換站場地標租案",
-      "date": "115/09/14",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70023589&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F09%2F14&searchEndNoticeDate=2026%2F09%2F24&pageModel.rowsPerPage=100"
-    },
-    {
-      "id": "115D01",
-      "title": "池上鄉大坡池鐵馬驛站展售中心出租經營管理案",
-      "date": "115/09/24",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70024902&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F07&searchEndNoticeDate=2026%2F12%2F17&pageModel.rowsPerPage=100"
-    },
-    {
-      "id": "A1513-d11511",
-      "title": "鯉魚潭遊客中心賣店出租經營管理案",
-      "date": "115/09/29",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70024848&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F11%2F16&searchEndNoticeDate=2026%2F12%2F16&pageModel.rowsPerPage=100"
-    },
-    {
-      "id": "11510116",
-      "title": "屏東縣鹽埔鄉大仁段282-2內等1筆地號農地出租",
-      "date": "115/09/29",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70023748&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F09%2F29&searchEndNoticeDate=2026%2F10%2F09&pageModel.rowsPerPage=100"
-    },
-    {
-      "id": "11510117",
-      "title": "屏東縣鹽埔鄉永隆段1180內、1181內等2筆地號農地出租",
-      "date": "115/09/29",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70023997&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F10%2F17&searchEndNoticeDate=2026%2F10%2F27&pageModel.rowsPerPage=100"
-    },
-    {
-      "id": "11503003",
-      "title": "錢來也雜貨店建物及土地出租經營管理案",
-      "date": "115/09/29",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70023717&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F09%2F29&searchEndNoticeDate=2026%2F10%2F09&pageModel.rowsPerPage=100"
-    },
-    {
-      "id": "R115001",
-      "title": "高雄流行音樂中心停車場場地利用及出租計畫徵選案",
-      "date": "115/09/29",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70023742&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F09%2F29&searchEndNoticeDate=2026%2F10%2F09&pageModel.rowsPerPage=100"
-    },
-    {
       "id": "P1150002",
       "title": "臺南市南區文華公有零售市場2樓A、C、D、F區公開標租案",
       "date": "115/09/29",
@@ -2415,7 +2373,7 @@
       "id": "115L032-01",
       "title": "莿桐鄉甘西多功能活動中心二樓出租辦理社區式長期照顧服務機構",
       "date": "2026-10-20",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025108&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025108&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "A11511034",
@@ -2847,7 +2805,7 @@
       "id": "1150008",
       "title": "「116-117年度臺灣客家文化館好客行尞1樓場域招商標租案（1~4號櫃位）」",
       "date": "2026-11-04",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025125&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025125&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "1151103-01",
@@ -3015,13 +2973,13 @@
       "id": "1150010",
       "title": "116-119年度六堆客家文化園區客家食堂場域招商標租案 (B區：3~6櫃位)",
       "date": "2026-11-17",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025128&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025128&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "1150009",
       "title": "116-119年度六堆客家文化園區客家食堂場域招商標租案 (A區：1、2櫃位)",
       "date": "2026-11-17",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025126&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025126&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "11501RNT",
@@ -3045,37 +3003,37 @@
       "id": "11520",
       "title": "115年建物屋頂設置太陽光電發電設備場域公開標租",
       "date": "2026-11-18",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70024483&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70024483&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "115030102",
       "title": "新威森林公園中段遊憩服務設施出租經營管理",
       "date": "2026-12-16",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025044&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025044&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "1151221",
       "title": "臺東監理站116及117年度強制汽機車責任保險服務櫃檯出租",
       "date": "2026-12-16",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025074&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025074&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "HLAP116001",
       "title": "餐飲商店出租經營",
       "date": "2026-12-16",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025077&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025077&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "p-nsa115314",
       "title": "116年度赤崁及吉貝碼頭船席位出租案",
       "date": "2026-12-14",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025021&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025021&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "FYH1152606",
       "title": "投幣式飲料機及食品機場地出租案-開刀房等候室",
       "date": "2026-12-14",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025037&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025037&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "B11503",
@@ -3237,7 +3195,7 @@
       "id": "1151022KL",
       "title": "自動販賣機場地出租",
       "date": "2026-11-19",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70024519&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F11%2F16&searchEndNoticeDate=2026%2F12%2F16&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025163&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "R1160101",
@@ -3249,85 +3207,85 @@
       "id": "A11611006",
       "title": "第一次公開標租本區處轄管臺東縣臺東市新園段781地號內土地",
       "date": "2026-12-16",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025087&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025087&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "A11611004",
       "title": "第一次公開標租本區處轄管臺東縣臺東市康樂段46-1地號等2筆土地",
       "date": "2026-12-16",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70024938&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70024938&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "A11611005",
       "title": "第一次公開標租本區處轄管臺東縣臺東市德安段693地號等3筆土地",
       "date": "2026-12-16",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70024942&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70024942&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "A11511037",
       "title": "第一次公開標租本區處轄管臺東縣臺東市康樂段50地號內土地",
       "date": "2026-12-16",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025082&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025082&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "115-wrasb-008",
       "title": "曾文水庫風景區溪畔遊具設施公開標租及營運",
       "date": "2026-12-16",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025066&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025066&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "1150006199",
       "title": "公告標租本事業部經管臺南市仁德區成功里虎山一街17巷16號(虎山高爾夫球練習場)",
       "date": "2026-12-15",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025075&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025075&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "116-02",
       "title": "臺北校區五育樓地下一樓學生餐廳A7輕食櫃位標租案",
       "date": "2026-12-14",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025043&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025043&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "116-B-17",
       "title": "「岡山大鵬九村社會住宅全齡健身中心租賃標租案」公開標租",
       "date": "2026-12-14",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025023&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025023&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "116-01",
       "title": "臺北校區五育樓地下一樓學生餐廳A6輕食櫃位標租案",
       "date": "2026-12-14",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025047&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025047&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "JSY42-1151214-01",
       "title": "臺東縣鹿野鄉中華段70地號部分土地標租案",
       "date": "2026-12-14",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025032&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025032&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "JLY01-1151211-1",
       "title": "新北市板橋區光華段568地號土地標租案",
       "date": "2026-12-14",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025028&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025028&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "11510044",
       "title": "新興農場第46耕區農業用地標租",
       "date": "2026-12-14",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70024867&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70024867&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "1153458009",
       "title": "公告標租本區處經管臺南市安南區布袋段1000地號等2筆共2案公共設施用地",
       "date": "2026-12-14",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70024927&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70024927&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "JNY01-115N001",
       "title": "臺中市烏日區高鐵東一路26號地下1樓B115室標租案",
       "date": "2026-12-14",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025022&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025022&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "sshm115111301",
@@ -3723,7 +3681,7 @@
       "id": "W115-34",
       "title": "臺南市永康區信義段1174地號部分土地標租",
       "date": "2026-11-20",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70024463&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F11%2F16&searchEndNoticeDate=2026%2F12%2F16&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025144&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "JNY01-115R001",
@@ -3753,13 +3711,13 @@
       "id": "115CSH01",
       "title": "衛生福利部玉里醫院 醫護宿舍屋頂型太陽光電發電設備標租案",
       "date": "2026-12-17",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025103&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025103&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "CA1151102R",
       "title": "公開標租臺北市北投區明德路308號市有不動產",
       "date": "2026-12-17",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025096&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025096&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "115M03",
@@ -3771,25 +3729,79 @@
       "id": "1150007",
       "title": "116年屏東縣琉球鄉圖書館廣場部分空間電動機車充(換)電設備場地出租案",
       "date": "2026-12-18",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025124&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025124&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "MR11502",
       "title": "觀海樓出租案",
       "date": "2026-12-18",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025092&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025092&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "115-5",
       "title": "北斗鎮鎮有不動產短期出租辦理七星社區長照機構-日照中心",
       "date": "2026-12-17",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025117&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025117&searchAssetsName=%E5%87%BA%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     },
     {
       "id": "Km1160221001",
       "title": "金門國家公園電動汽、機車充（換）電站標租案",
       "date": "2026-12-18",
-      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025113&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F09&searchEndNoticeDate=2026%2F12%2F19&pageModel.rowsPerPage=100"
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025113&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
+    },
+    {
+      "id": "1150129033",
+      "title": "「臺中市西屯區臺灣大道三段33號國有學產房地」公開標租",
+      "date": "2026-12-22",
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025148&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
+    },
+    {
+      "id": "115-720-03-05",
+      "title": "羅東林業文化園區場長宿舍標租案",
+      "date": "2026-12-21",
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025133&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
+    },
+    {
+      "id": "115-720-01-3",
+      "title": "員山生態教育館標租案",
+      "date": "2026-12-21",
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025132&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
+    },
+    {
+      "id": "1151217-3",
+      "title": "苗栗縣竹南鎮公所公有房舍屋頂及地面設置太陽光電發電系統標租案",
+      "date": "2026-12-21",
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025158&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
+    },
+    {
+      "id": "1151218-01",
+      "title": "屏東縣內埔鄉佳山段141地號(第二次)土地標租案(總面積19700平方公尺)",
+      "date": "2026-12-18",
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025149&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
+    },
+    {
+      "id": "1150014131-4",
+      "title": "116年度嘉義縣東石漁人碼頭「蚵殼屋」店鋪公開標租案-第4標(1-8店鋪)",
+      "date": "2026-12-18",
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025147&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
+    },
+    {
+      "id": "1150014131-1",
+      "title": "116年度嘉義縣東石漁人碼頭「蚵殼屋」店鋪公開標租案-第1標(1-1店鋪)",
+      "date": "2026-12-18",
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025141&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
+    },
+    {
+      "id": "1150014131-3",
+      "title": "116年度嘉義縣東石漁人碼頭「蚵殼屋」店鋪公開標租案-第3標(1-7店鋪)",
+      "date": "2026-12-18",
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025146&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
+    },
+    {
+      "id": "1150014131-2",
+      "title": "116年度嘉義縣東石漁人碼頭「蚵殼屋」店鋪公開標租案-第2標(1-2店鋪)",
+      "date": "2026-12-18",
+      "url": "https://web.pcc.gov.tw/opas/arpam/public/readOneArpamDetailOld?pk=70025145&searchAssetsName=%E6%A8%99%E7%A7%9F&searchBeginNoticeDate=2026%2F12%2F12&searchEndNoticeDate=2026%2F12%2F22&pageModel.rowsPerPage=100"
     }
   ],
   "台北自來水處招租專區": [],
@@ -3915,42 +3927,6 @@
   ],
   "台北捷運局": [],
   "Google Alerts": [
-    {
-      "id": "",
-      "title": "黃世杰造勢用農水署精華地藍白轟特權：一般人根本租不到 - Life 生活網",
-      "date": "2026-10-14",
-      "url": "https://life.tw/article/%E9%BB%83%E4%B8%96%E6%9D%B0%E9%80%A0%E5%8B%A2%E7%94%A8%E8%BE%B2%E6%B0%B4%E7%BD%B2%E7%B2%BE%E8%8F%AF%E5%9C%B0-%E8%97%8D%E7%99%BD%E8%BD%9F%E7%89%B9%E6%AC%8A-%E4%B8%80%E8%88%AC%E4%BA%BA%E6%A0%B9%E6%9C%AC%E7%A7%9F%E4%B8%8D%E5%88%B0-3179388"
-    },
-    {
-      "id": "",
-      "title": "七期重劃區藏史前文化！台中文資處帶教師走讀惠來考古遺址 - 蕃新聞",
-      "date": "2026-10-14",
-      "url": "https://n.yam.com/Article/20261014180705"
-    },
-    {
-      "id": "",
-      "title": "通緝犯毒駕「瘋狂蛇行」連環撞！ 桃園保大拔槍、破窗強勢逮人 - 中時新聞網",
-      "date": "2026-10-14",
-      "url": "https://www.chinatimes.com/realtimenews/20261014004457-260402"
-    },
-    {
-      "id": "",
-      "title": "阿姨遺囑「兄弟互信託50年」 外甥悲訴：到死都拿不到房產",
-      "date": "2026-10-14",
-      "url": "https://house.chinatimes.com/20261014002082-264401"
-    },
-    {
-      "id": "",
-      "title": "桃園A1事故死亡年減逾2成！1至8月少22人六都降幅第1 - 寶島 - 中時新聞網",
-      "date": "2026-10-14",
-      "url": "https://www.chinatimes.com/realtimenews/20261014002322-260421"
-    },
-    {
-      "id": "",
-      "title": "桃捷綠線年底通車倒數張善政反擊質疑：別抹煞工程團隊辛勞",
-      "date": "2026-10-14",
-      "url": "https://www.chinatimes.com/realtimenews/20261014004155-260407"
-    },
     {
       "id": "",
       "title": "戳破黃世杰4大謊言張善政競辦：民進黨閃身步第一人 - 中時新聞網",
@@ -5714,6 +5690,42 @@
       "title": "橋頭國小暨許厝分校115年度設置太陽能光電發電設施第二次公開標租案",
       "date": "2026-12-20",
       "url": "https://mdps.ylc.edu.tw/News_Content.aspx?n=120276&s=404356"
+    },
+    {
+      "id": "",
+      "title": "搶搭星巴克進駐熱潮羅東林場百年場長宿舍標租招商打造新亮點 - 自由時報",
+      "date": "2026-12-21",
+      "url": "https://news.ltn.com.tw/amp/news/Yilan/breakingnews/5679280"
+    },
+    {
+      "id": "",
+      "title": "林保署宜蘭分署雙案公開標租 - Yahoo新聞",
+      "date": "2026-12-21",
+      "url": "https://tw.news.yahoo.com/%E6%9E%97%E4%BF%9D%E7%BD%B2%E5%AE%9C%E8%98%AD%E5%88%86%E7%BD%B2%E9%9B%99%E6%A1%88%E5%85%AC%E9%96%8B%E6%A8%99%E7%A7%9F-123710885.html"
+    },
+    {
+      "id": "",
+      "title": "都更擬設全案管理機構恐生弊端國土署：子法補漏洞- 政治- 華視新聞網",
+      "date": "2026-12-21",
+      "url": "https://news.cts.com.tw/cna/politics/202612/202612213114128.html"
+    },
+    {
+      "id": "",
+      "title": "羅東日式宿舍與員山生態館標租引進餐飲打造宜蘭新亮點 - 中華日報",
+      "date": "2026-12-21",
+      "url": "https://www.cdns.com.tw/articles/1508690"
+    },
+    {
+      "id": "",
+      "title": "羅東林場場長宿舍好美…日式歷史建築標租掀熱潮再創文青新地標",
+      "date": "2026-12-21",
+      "url": "https://udn.com/news/story/7328/9953271?from=udn-relatednews_ch2"
+    },
+    {
+      "id": "",
+      "title": "精進現狀標租機制、完善基地標租作業財政部修正發布「國有非公用不動產標租作業要點」",
+      "date": "2026-12-21",
+      "url": "https://www.fnp.gov.tw/singlehtml/1fac3fb0c18443dfb9a1fbc45742acd6?cntId=4ff9e7fac6514abd83efe24793c3bee9"
     }
   ],
   "國防部政治作戰局": [
