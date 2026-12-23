@@ -1,82 +1,4 @@
 {
-  "2026-11-22 01:30": {
-    "_summary": {
-      "total_fetched": 157,
-      "total_new": 4,
-      "total_notify": 0,
-      "line_pushed": false
-    },
-    "台北自來水處": {
-      "fetched": 20,
-      "new": 0,
-      "notify": 0
-    },
-    "國營台鐵": {
-      "fetched": 4,
-      "new": 0,
-      "notify": 0
-    },
-    "農業部 瑠公管理處": {
-      "fetched": 15,
-      "new": 0,
-      "notify": 0
-    },
-    "郵局房地產出租": {
-      "fetched": 6,
-      "new": 0,
-      "notify": 0
-    },
-    "台北市財政局": {
-      "fetched": 7,
-      "new": 0,
-      "notify": 0
-    },
-    "台北市都市更新處": {
-      "fetched": 20,
-      "new": 0,
-      "notify": 0
-    },
-    "國家住宅及都市更新中心": {
-      "fetched": 26,
-      "new": 0,
-      "notify": 0
-    },
-    "國有財產署": {
-      "fetched": 0,
-      "new": 0,
-      "notify": 0
-    },
-    "政府採購網": {
-      "fetched": 0,
-      "new": 0,
-      "notify": 0
-    },
-    "教育部學產基金": {
-      "fetched": 3,
-      "new": 0,
-      "notify": 0
-    },
-    "台北市都發局": {
-      "fetched": 30,
-      "new": 0,
-      "notify": 0
-    },
-    "國防部政治作戰局": {
-      "fetched": 20,
-      "new": 0,
-      "notify": 0
-    },
-    "土地銀行出租不動產": {
-      "fetched": 2,
-      "new": 0,
-      "notify": 0
-    },
-    "Google Alerts": {
-      "fetched": 4,
-      "new": 4,
-      "notify": 0
-    }
-  },
   "2026-11-23 01:30": {
     "_summary": {
       "total_fetched": 154,
@@ -2851,6 +2773,97 @@
       "fetched": 8,
       "new": 6,
       "notify": 0
+    }
+  },
+  "2026-12-23 01:30": {
+    "_summary": {
+      "total_fetched": 194,
+      "total_new": 10,
+      "total_notify": 1,
+      "line_pushed": true
+    },
+    "台北自來水處": {
+      "fetched": 11,
+      "new": 0,
+      "notify": 0
+    },
+    "國營台鐵": {
+      "fetched": 2,
+      "new": 0,
+      "notify": 0
+    },
+    "農業部 瑠公管理處": {
+      "fetched": 15,
+      "new": 0,
+      "notify": 0
+    },
+    "郵局房地產出租": {
+      "fetched": 1,
+      "new": 0,
+      "notify": 0
+    },
+    "台北市財政局": {
+      "fetched": 7,
+      "new": 0,
+      "notify": 0
+    },
+    "台北市都市更新處": {
+      "fetched": 20,
+      "new": 0,
+      "notify": 0
+    },
+    "國家住宅及都市更新中心": {
+      "fetched": 25,
+      "new": 0,
+      "notify": 0
+    },
+    "新北市住都中心": {
+      "fetched": 5,
+      "new": 0,
+      "notify": 0
+    },
+    "臺北市住都中心": {
+      "fetched": 0,
+      "new": 0,
+      "notify": 0
+    },
+    "國有財產署": {
+      "fetched": 0,
+      "new": 0,
+      "notify": 0
+    },
+    "政府採購網": {
+      "fetched": 44,
+      "new": 2,
+      "notify": 0
+    },
+    "教育部學產基金": {
+      "fetched": 5,
+      "new": 1,
+      "notify": 0
+    },
+    "台北市都發局": {
+      "fetched": 30,
+      "new": 0,
+      "notify": 0
+    },
+    "國防部政治作戰局": {
+      "fetched": 21,
+      "new": 0,
+      "notify": 0
+    },
+    "土地銀行出租不動產": {
+      "fetched": 2,
+      "new": 1,
+      "notify": 0
+    },
+    "Google Alerts": {
+      "fetched": 6,
+      "new": 6,
+      "notify": 1,
+      "items": [
+        "鼓勵市民踴躍投入農業耕作！新北地政局公開標租三峽及北投區4筆市有農地"
+      ]
     }
   }
 }
