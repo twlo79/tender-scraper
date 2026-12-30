@@ -83,6 +83,19 @@ Header 的 Name 請用鍵盤輸入。從對話複製貼上可能帶到看不見�
 
 做法：模組 1～3 都通過測試後，分別在模組上按右鍵 → Clone，再改上面這幾個地方。
 
+### 模組 4b、5b、6b：停車場招標公告（委託經營案）
+停車場「委託經營」走一般招標公告，財物出租查詢查不到，所以多抓一頁。放在模組 6 之後、模組 7（觸發爬蟲）**之前**。
+在模組 4、5、6 上按右鍵 → Clone，只改：
+- 模組 4b URL（待實測確認）：
+  ```
+  https://web.pcc.gov.tw/prkms/tender/common/basic/readTenderBasic?pageSize=100&firstSearch=true&searchType=basic&isBinding=N&isLogIn=N&orgName=&orgId=&tenderName=停車&tenderId=&tenderType=TENDER_DECLARATION&tenderWay=TENDER_WAY_ALL_DECLARATION&dateType=isDate&tenderStartDate={{formatDate(addDays(now; -10); "YYYY/MM/DD")}}&tenderEndDate={{formatDate(now; "YYYY/MM/DD")}}
+  ```
+- 模組 5b content：`base64(` 模組 4b 的 **Data** `)`
+- 模組 6b URL 結尾：`_lease.html` 改成 `_parking.html`；Body 放模組 5b 的 JSON string
+
+檢查：模組 4b 的 Data 要有 `id="tpam"`；模組 6b 回 201。爬蟲 log 會出現 `[政府採購網/招標/停車] …_parking.html：N 筆`。
+沒有這個檔案時爬蟲直接略過，不影響出租／標租。
+
 ### 模組 7：HTTP › Make a request（觸發爬蟲）
 | 欄位 | 值 |
 |---|---|

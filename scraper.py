@@ -761,6 +761,57 @@ def _arpam_fetch_keyword(keyword: str, start: str, end: str) -> list[dict]:
     return items
 
 
+def _pcc_parking_tenders() -> list[dict]:
+    """政府採購網「招標查詢」的停車場案（委託經營等），只讀 Make 代抓的 pcc_cache/*_parking.html。
+    這類案件走一般招標公告，「財物出租查詢」查不到。沒有檔案就略過，不直連（雲端 IP 會被擋）。
+    ⚠️ 欄位位置尚未用真實檔案驗證，第一次有檔案時要核對 log 的筆數與標題。
+    """
+    from bs4 import BeautifulSoup
+    BASE = "https://web.pcc.gov.tw"
+    files: list[Path] = []
+    for d in (date.today() + timedelta(days=1), date.today(), date.today() - timedelta(days=1)):
+        files = sorted(PCC_CACHE_DIR.glob(f"{d.isoformat()}*_parking.html"))
+        if files:
+            break
+    if not files:
+        return []
+    html = files[-1].read_text(encoding="utf-8", errors="replace")
+
+    def warn(msg: str):
+        log.warning(f"  [政府採購網/招標/停車] ⚠️ {msg}")
+        PCC_WARNINGS.append(f"停車：{msg}")
+
+    if "Web Page Blocked" in html or "The URL you requested has been blocked" in html:
+        warn("Make 抓回來的是防火牆封鎖頁")
+        return []
+    table = BeautifulSoup(html, "lxml").find("table", id="tpam")
+    if not table:
+        warn(f"{files[-1].name} 找不到結果表格（id=tpam），網址或版面可能不對")
+        return []
+
+    items = []
+    rows  = [tr for tr in table.find_all("tr") if len(tr.find_all("td")) >= 7]
+    for tr in rows:
+        tds  = tr.find_all("td")
+        cell = tds[2]   # 項次｜機關名稱｜標案案號＋名稱｜傳輸次數｜招標方式｜採購性質｜公告日期｜截止投標…
+        m    = re.search(r"""pageCode2Img\(\s*["'](.+?)["']\s*\)""", str(cell))   # 案名由 JS 印出
+        a    = cell.find("a", href=True) or tr.find("a", href=True)
+        for s in cell.find_all("script"):
+            s.decompose()
+        title = m.group(1).strip() if m else (a.get_text(strip=True) if a else "")
+        if len(title) < 5:
+            continue
+        case_no  = next(iter(cell.get_text("\n", strip=True).split("\n")), "").strip()
+        round_no = "".join(re.findall(r"\d+", tds[3].get_text())[:1])
+        dt = next((x.group(0) for td in tds[4:] if (x := re.search(r"1\d{2}/\d{1,2}/\d{1,2}", td.get_text()))), "")
+        items.append({"id": f"tender|{tds[1].get_text(strip=True)}|{case_no}|{round_no}", "title": title, "date": dt,
+                      "url": _safe_url(a["href"] if a else "", BASE, BASE), "agency": tds[1].get_text(strip=True)})
+    if rows and not items:
+        warn(f"表格有 {len(rows)} 列但解析不到標題，版面可能不同")
+    log.info(f"  [政府採購網/招標/停車] {files[-1].name}：{len(items)} 筆")
+    return items
+
+
 def parse_pcc() -> list[dict]:
     """政府採購網「財物出租查詢」：以「出租」和「標租」為關鍵字查詢近 ±10 天公告，合併去重。"""
     today = date.today()
@@ -781,6 +832,11 @@ def parse_pcc() -> list[dict]:
             blocked = e
     if blocked and not all_items:
         raise blocked   # 讓每日摘要顯示「⚠️ 被 PCC 防火牆擋下」，而不是看起來正常的「共 0 筆」
+
+    try:
+        all_items.extend(_pcc_parking_tenders())
+    except Exception as e:   # 附加來源，失敗不能拖累出租／標租
+        log.warning(f"  [政府採購網/招標/停車] 解析失敗：{e}")
 
     # 按案號＋案名去重（兩個 keyword 查詢可能重疊）
     seen: set[str] = set()
