@@ -25,7 +25,7 @@
   土地銀行出租不動產       requests + table tr + Claude fallback
 
 篩選架構（統一三層，設定於 SOURCES 每個來源）：
-  regions   地區白名單 — 標題或機關名稱須含其中一詞
+  regions   地區白名單 — 見 classify_location()；政府採購網看不出縣市的另列「地點不明」
   whitelist 關鍵字白名單 — 標題須含其中一詞
   blacklist 關鍵字黑名單 — 標題含任一詞則排除
   + is_within_date_window() — 公告日期在當月 ±1 個月內
@@ -70,14 +70,43 @@ GLOBAL_FILTER = {
         "閒置空間", "公有土地", "招商", "承租",
     ],
     "blacklist": [
-        "開標結果",
+        "開標結果", "標租結果",
         "自動販賣機", "場地短期出租", "機械類標租", "共享雨傘",
         "新建工程", "統包工程", "物業管理", "專案管理", "保險",
         "清洗作業", "鑄鐵直管", "延性鑄鐵", "塗裝", "管線",
         "財物採購", "勞務採購",
+        "自動櫃員機", "太陽光電", "焚紙爐",
+        "【停車場標租】", "臨時平面停車場", "收費停車場", "停車場委託經營", "停車位短期",
     ],
-    "regions": ["台北", "臺北", "新北", "瑠公管理處"],  # 瑠公管理處轄區皆在台北/新北
+    "regions": ["台北", "臺北", "新北", "瑠公管理處",  # 瑠公管理處轄區皆在台北/新北
+        # 雙北行政區；容易和外縣市撞名的保留「區」，中正/中山/信義/大同/大安不列
+        "萬華", "內湖", "士林", "北投", "松山區", "文山區", "南港區",
+        "板橋", "新莊", "新店", "土城", "蘆洲", "汐止", "鶯歌", "三峽", "淡水", "瑞芳",
+        "五股", "林口", "深坑", "石碇", "坪林", "三芝", "八里", "平溪", "雙溪", "貢寮",
+        "萬里", "烏來", "樹林區", "三重區", "中和區", "永和區", "泰山區", "金山區",
+        "東北角", "北海岸"],  # 東北角含瑞芳、貢寮（也含宜蘭）；北海岸含石門（也含基隆）。機關名稱另見 TAIPEI_AGENCIES
 }
+# ── 地點判斷（見 classify_location）──────────────────────────────────────────
+# 標題寫明外縣市、又沒有雙北地名時不推（例：臺北營業分處也管新竹的土地）
+OTHER_COUNTY_RE = re.compile(
+    r"(?:基隆|桃園|新竹|[臺台]中|嘉義|[臺台]南|高雄)市|"
+    r"(?:宜蘭|新竹|苗栗|彰化|南投|雲林|嘉義|屏東|花蓮|[臺台]東|澎湖|金門|連江)縣")
+# 只寫「臺中」「花蓮」沒寫市／縣。容易和路名撞名，只在找不到任何雙北線索時才用
+OTHER_COUNTY_LOOSE_RE = re.compile(
+    r"基隆|桃園|新竹|苗栗|[臺台]中|彰化|南投|雲林|嘉義|[臺台]南|高雄|屏東|宜蘭|花蓮|[臺台]東|澎湖|金門|連江|馬祖")
+# 名稱沒寫縣市、但位在雙北的機關 → 照一般標案推播
+TAIPEI_AGENCIES = [
+    "樂生醫院", "七星管理處", "北基管理處", "國家圖書館", "國父紀念館", "中正紀念堂",
+    "國立臺灣大學", "國立臺灣科技大學", "國立臺灣師範大學", "國立政治大學",
+]
+# 名稱沒寫縣市、但位在外縣市的機關或地名 → 不推。看到新的「地點不明」機關就補進這兩份名單
+OTHER_AGENCIES = [
+    "雲嘉", "花東", "豐原", "馬公", "埔里", "日月潭", "西拉雅", "參山", "茂林", "東部海岸", "阿里山", "大鵬灣",
+    "客家文化發展中心", "中興新村", "中部辦事處", "南區水資源", "陸軍專科學校", "臺灣體育運動大學",
+    "國立聯合大學", "海洋科技博物館", "退除役官兵職業訓練中心",
+]
+# 只有這些來源會列「地點不明」：全國性、且抓得到機關名稱
+UNKNOWN_LOCATION_SOURCES = ["政府採購網"]
 DATE_WINDOW_DAYS = 10  # 公告日期距今 ±10 天
 
 # ── 追蹤案件（每日進度匯報）──────────────────────────────────────────────────
@@ -337,6 +366,8 @@ def parse_taipei_uro() -> list[dict]:
         if not a:
             continue
         title = (a.get("title") or "").strip() or a.get_text(strip=True)
+        if re.fullmatch(r"\(\w+\s*檔\)", title):  # 附件連結的 title 只有「(odt 檔)」，改用整格文字
+            title = title_td.get_text(" ", strip=True)
         if len(title) < 5:
             continue
         href = a["href"] if a["href"].startswith("http") else urljoin(BASE + "/", a["href"])
@@ -686,6 +717,7 @@ def _arpam_fetch_keyword(keyword: str, start: str, end: str) -> list[dict]:
                 continue
             agency   = tds[1].get_text(strip=True)
             case_no  = tds[2].get_text(strip=True)
+            round_no = tds[3].get_text(strip=True)   # 公告次數
             title    = tds[4].get_text(strip=True)
             if len(title) < 5:
                 continue
@@ -709,7 +741,7 @@ def _arpam_fetch_keyword(keyword: str, start: str, end: str) -> list[dict]:
                 )
             else:
                 url = URL
-            items.append({"id": case_no, "title": title, "date": date_str, "url": url, "agency": agency})
+            items.append({"id": f"{agency}|{case_no}|{round_no}", "title": title, "date": date_str, "url": url, "agency": agency})
 
     if not items and CONFIG["api_key"]:
         items = parse_with_claude_fallback(soup.get_text("\n")[:8000], "政府採購網", BASE)
@@ -1109,25 +1141,49 @@ SOURCES = [
 ]
 
 
-def passes_filters(item: dict) -> bool:
-    """套用 GLOBAL_FILTER 的白名單、黑名單、地區篩選（所有來源共用）。"""
-    title  = item.get("title", "")
-    agency = item.get("agency", "")
-    text   = title + agency
+def _nfkc(item: dict) -> tuple[str, str]:
+    """NFKC：政府網站偶爾用相容字（如「北」U+F963），不轉換會比對不到「臺北」。"""
+    return (unicodedata.normalize("NFKC", item.get("title") or ""),
+            unicodedata.normalize("NFKC", item.get("agency") or ""))
 
-    regions = GLOBAL_FILTER.get("regions", [])
-    if regions and not any(k in text for k in regions):
-        return False
 
+def classify_location(item: dict) -> str:
+    """回傳 "in"（雙北）、"out"（外縣市）、"unknown"（看不出來）。標題比機關名稱優先。"""
+    if not GLOBAL_FILTER.get("regions"):
+        return "in"   # regions 清空＝不限地區（dry_run_all_regions.py 會這樣用）
+    title, agency = _nfkc(item)
+    text  = title + agency
+    north = re.compile(r"[台臺]北|新北")
+    if north.search(title):
+        return "in"
+    if OTHER_COUNTY_RE.search(title):
+        return "out"
+    if any(k in text for k in GLOBAL_FILTER.get("regions", [])):
+        return "in"
+    if OTHER_COUNTY_LOOSE_RE.search(text) or any(k in text for k in OTHER_AGENCIES):
+        return "out"   # 先於 TAIPEI_AGENCIES：臺大醫院新竹分院等分支機構不在雙北
+    if any(k in text for k in TAIPEI_AGENCIES):
+        return "in"
+    return "unknown"
+
+
+def _passes_keywords(item: dict) -> bool:
+    """只看白名單與黑名單，不看地區。"""
+    title, _  = _nfkc(item)
     whitelist = GLOBAL_FILTER.get("whitelist", [])
     if whitelist and not any(k in title for k in whitelist):
         return False
+    return not any(k in title for k in GLOBAL_FILTER.get("blacklist", []))
 
-    blacklist = GLOBAL_FILTER.get("blacklist", [])
-    if blacklist and any(k in title for k in blacklist):
-        return False
 
-    return True
+def passes_filters(item: dict) -> bool:
+    """套用 GLOBAL_FILTER 的白名單、黑名單、地區篩選（所有來源共用）。"""
+    return classify_location(item) == "in" and _passes_keywords(item)
+
+
+def is_unknown_location(item: dict) -> bool:
+    """關鍵字符合、但看不出在哪個縣市 → 列入 LINE「地點不明」清單，由人判斷。"""
+    return classify_location(item) == "unknown" and _passes_keywords(item)
 
 
 # ── state.json：本地 + GitHub 雙重儲存 ───────────────────────────────────────
@@ -1219,6 +1275,7 @@ def save_sent_log(results: dict, run_time: str, line_pushed: bool):
             "notify":  len(d.get("notify", [])),
             **({"error": d["error"]} if d.get("error") else {}),
             **({"items": [i.get("title", "") for i in d["notify"]]} if d.get("notify") else {}),
+            **({"unknown": [f"{i.get('agency', '')}｜{i.get('title', '')}" for i in d["unknown"]]} if d.get("unknown") else {}),
         }
 
     # 從 GitHub 讀取現有記錄（取得 sha 供更新用）
@@ -1573,6 +1630,21 @@ def _watch_bubbles(watch: dict) -> list[dict]:
     return bubbles
 
 
+def _unknown_messages(results: dict) -> list[dict]:
+    """「❓ 地點不明」文字訊息：不發卡片、不進 ERP。每則最多 10 筆（LINE 單則上限 5000 字）。"""
+    items  = [i for d in results.values() for i in d.get("unknown", [])]
+    chunks = [items[i:i + 10] for i in range(0, len(items), 10)]
+    out = []
+    for n, chunk in enumerate(chunks, 1):
+        page  = f"（{n}/{len(chunks)}）" if len(chunks) > 1 else ""
+        lines = [f"❓ 地點不明，請確認是否在雙北：共 {len(items)} 筆{page}"]
+        for i in chunk:
+            url = (i.get("url") or "").split("&searchAssetsName=")[0]   # 去掉查詢條件，縮短網址
+            lines.append(f"\n▸ {i.get('agency') or '機關不明'}｜{i.get('title', '')[:80]}\n{url}")
+        out.append({"type": "text", "text": "\n".join(lines)})
+    return out
+
+
 def build_line_messages(results: dict, run_time: str, original_date: str = "",
                         watch: dict | None = None) -> list[dict]:
     today        = original_date or date.today().strftime("%Y/%m/%d")
@@ -1598,6 +1670,7 @@ def build_line_messages(results: dict, run_time: str, original_date: str = "",
         lines += _watch_summary_lines(watch)
     lines.append("\n⚠️ 免責聲明：本通知由自動爬蟲產生，資料僅供參考，請以各機關官方公告為準。")
     messages.append({"type": "text", "text": "\n".join(lines)})
+    messages += _unknown_messages(results)
 
     # 各機關 Flex Message（只顯示通過日期篩選的標案）
     for src in SOURCES:
@@ -1734,8 +1807,14 @@ def main():
                 i for i in new_items
                 if (skip_filters or passes_filters(i)) and is_within_date_window(i, window)
             ]
-            results[name] = {"all": items, "new": new_items, "notify": notify_items, "error": None}
-            log.info(f"  → 共 {len(items)} 筆，新增 {len(new_items)} 筆，推播 {len(notify_items)} 筆")
+            unknown_items = [
+                i for i in new_items
+                if name in UNKNOWN_LOCATION_SOURCES and is_unknown_location(i) and is_within_date_window(i, window)
+            ]
+            results[name] = {"all": items, "new": new_items, "notify": notify_items,
+                             "unknown": unknown_items, "error": None}
+            log.info(f"  → 共 {len(items)} 筆，新增 {len(new_items)} 筆，推播 {len(notify_items)} 筆"
+                     + (f"，地點不明 {len(unknown_items)} 筆" if unknown_items else ""))
         except Exception as e:
             log.error(f"  → 例外：{e}")
             results[name] = {"all": [], "new": [], "notify": [], "error": str(e)}
@@ -1781,13 +1860,15 @@ def main():
                 print(f"       ⚠️ {w}")
         for item in d["notify"][:3]:
             print(f"       ▸ {item.get('title','')[:55]}")
+        for item in d.get("unknown", []):
+            print(f"       ❓ 地點不明：{item.get('agency','')}｜{item.get('title','')[:55]}")
     print(f"{'='*60}")
     print(f"  合計新增：{total_new} 筆  推播：{total_notify} 筆")
     print(f"{'='*60}\n")
 
     # LINE 推播（有新案才發）
     line_pushed = False
-    if total_notify > 0 or watch:
+    if total_notify > 0 or watch or any(v.get("unknown") for v in results.values()):
         # 有追蹤案件時每天都推：沒新標案那天只會有文字摘要（📌 追蹤案件段落）＋有新進度的橘卡
         messages = build_line_messages(results, run_time, watch=watch)
         if messages:

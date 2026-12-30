@@ -26,6 +26,10 @@
 **篩選實際生效的設定**：
 
 - 三層篩選全部由 `scraper.py` 頂部的 `GLOBAL_FILTER` + `DATE_WINDOW_DAYS` 決定，**所有來源共用**（實作在 `passes_filters()`）。
+- 地區由 `classify_location()` 判斷，標題優先於機關名稱：
+  - 雙北 → 照常推播。名稱沒寫縣市但位在雙北的機關，加進 `TAIPEI_AGENCIES`
+  - 外縣市 → 不推。名稱沒寫縣市但位在外縣市的機關，加進 `OTHER_AGENCIES`
+  - 看不出來 → 政府採購網的案件會在 LINE 摘要後另發一則「❓ 地點不明」文字訊息（不發卡片、不進 ERP），並記在 `sent_log.json` 的 `unknown`
 - `SOURCES` 裡每個來源各自寫的 `whitelist`／`blacklist`／`regions` **目前沒有被程式讀取**，改了不會有效果，只具參考意義。
 - 唯一例外是國有財產署設了 `skip_global_filter: True`：它的標題是組合字串，北區分署的篩選已經在 parser 裡做掉，只套日期窗。
 
