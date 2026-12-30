@@ -1154,9 +1154,16 @@ def classify_location(item: dict) -> str:
     title, agency = _nfkc(item)
     text  = title + agency
     north = re.compile(r"[台臺]北|新北")
-    if north.search(title):
+    # 台鐵標題開頭的「【臺北營業分處】」是承辦單位不是地點（該處也管新竹、桃園、基隆），先拿掉再判斷
+    place = re.sub(r"[臺台]北營業分處", "", title)
+    if north.search(place):
         return "in"
-    if OTHER_COUNTY_RE.search(title):
+    if OTHER_COUNTY_RE.search(place):
+        return "out"
+    # 機關本身在外縣市：「屏東縣○○鄉公所」的萬里段、「臺北榮民總醫院桃園分院」
+    if OTHER_COUNTY_RE.search(agency) and not north.search(agency):
+        return "out"
+    if re.search(rf"(?:{OTHER_COUNTY_LOOSE_RE.pattern})\w{{0,4}}(?:分院|分校|分部)", agency):
         return "out"
     if any(k in text for k in GLOBAL_FILTER.get("regions", [])):
         return "in"
