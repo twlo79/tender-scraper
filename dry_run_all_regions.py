@@ -84,15 +84,10 @@ for src in scraper.SOURCES:
     passed = []
     for item in items:
         title = item.get("title", "")
-        wl = scraper.GLOBAL_FILTER.get("whitelist", [])
-        bl = scraper.GLOBAL_FILTER.get("blacklist", [])
         skip_filter = src.get("skip_global_filter", False)
 
-        if not skip_filter:
-            if wl and not any(k in title for k in wl):
-                continue
-            if bl and any(k in title for k in bl):
-                continue
+        if not skip_filter and not scraper._passes_keywords(item):
+            continue
 
         if not scraper.is_within_date_window(item):
             continue
