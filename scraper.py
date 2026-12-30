@@ -85,6 +85,9 @@ GLOBAL_FILTER = {
         "萬里", "烏來", "樹林區", "三重區", "中和區", "永和區", "泰山區", "金山區",
         "東北角", "北海岸"],  # 東北角含瑞芳、貢寮（也含宜蘭）；北海岸含石門（也含基隆）。機關名稱另見 TAIPEI_AGENCIES
 }
+# 停車場委託經營案的標題通常沒有「出租／標租」，過不了 whitelist，另外放行（黑名單與地區照常套用）
+PARKING_OPERATION_RE = re.compile(r"停車.*(?:委託|委外|招標|公開徵求).*(?:經營|營運)|(?:委託|委外)(?:經營|營運).*停車")
+
 # ── 地點判斷（見 classify_location）──────────────────────────────────────────
 # 標題寫明外縣市、又沒有雙北地名時不推（例：臺北營業分處也管新竹的土地）
 OTHER_COUNTY_RE = re.compile(
@@ -1177,7 +1180,7 @@ def _passes_keywords(item: dict) -> bool:
     """只看白名單與黑名單，不看地區。"""
     title, _  = _nfkc(item)
     whitelist = GLOBAL_FILTER.get("whitelist", [])
-    if whitelist and not any(k in title for k in whitelist):
+    if whitelist and not any(k in title for k in whitelist) and not PARKING_OPERATION_RE.search(title):
         return False
     return not any(k in title for k in GLOBAL_FILTER.get("blacklist", []))
 
