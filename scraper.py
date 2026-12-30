@@ -63,6 +63,10 @@ DRY_RUN    = os.getenv("DRY_RUN", "false").lower() == "true"
 # blacklist：標題含任一詞則丟棄（空串列 = 不排除）
 # regions  ：標題或機關名稱含任一詞才推播（空串列 = 全台）
 # date_window_days：公告日期距今 ±N 天內才推播（無法解析日期時放行）
+# 地區開關：False＝全台都推（2026-12-30 起）；改回 True 就恢復只推雙北
+# （regions 名單、台鐵只留臺北營業分處、國有財產署只留北區分署、「地點不明」清單都跟著這個開關）
+TAIPEI_ONLY = False
+
 GLOBAL_FILTER = {
     "whitelist": [
         "出租", "標租", "租賃", "招租", "徵租",
@@ -254,9 +258,9 @@ def parse_tra() -> list[dict]:
         a = item.select_one("div.btn-box a[href]")
         href = urljoin(BASE, a["href"]) if a else URL
         items.append({"title": title, "date": dt, "url": href, "agency": unit})
-    # 只保留臺北營業分處的標案
-    items = [i for i in items if "臺北營業分處" in i.get("agency", "") + i.get("title", "")]
-    log.info(f"  [國營台鐵] {len(items)} 筆（臺北營業分處）")
+    if TAIPEI_ONLY:   # 只保留臺北營業分處的標案
+        items = [i for i in items if "臺北營業分處" in i.get("agency", "") + i.get("title", "")]
+    log.info(f"  [國營台鐵] {len(items)} 筆（{'臺北營業分處' if TAIPEI_ONLY else '全台'}）")
     return items
 
 
@@ -494,7 +498,7 @@ FNP_PAGES = [
     {"cat": "停車場",     "url": "https://esvc.fnp.gov.tw/parkingMsg?svcId=a211eb824d6841d598fc784fb44ba962"},
     {"cat": "創業租賃",   "url": "https://esvc.fnp.gov.tw/crtMsg?svcId=ecc2694bdf6144e298053cb2a9f2460f"},
 ]
-FNP_TARGET_UNIT = "北區分署"
+FNP_TARGET_UNIT = "北區分署" if TAIPEI_ONLY else ""   # 空字串＝全部分署
 FNP_BASE = "https://esvc.fnp.gov.tw"
 
 
@@ -544,7 +548,7 @@ def parse_fnp() -> list[dict]:
 
         log.info(f"  [國有財產署/{page['cat']}] {count} 筆")
 
-    log.info(f"  [國有財產署] 合計 {len(all_items)} 筆（4 類別，{FNP_TARGET_UNIT}）")
+    log.info(f"  [國有財產署] 合計 {len(all_items)} 筆（4 類別，{FNP_TARGET_UNIT or '全部分署'}）")
     return all_items
 
 
@@ -1207,7 +1211,7 @@ def _nfkc(item: dict) -> tuple[str, str]:
 
 def classify_location(item: dict) -> str:
     """回傳 "in"（雙北）、"out"（外縣市）、"unknown"（看不出來）。標題比機關名稱優先。"""
-    if not GLOBAL_FILTER.get("regions"):
+    if not TAIPEI_ONLY or not GLOBAL_FILTER.get("regions"):
         return "in"   # regions 清空＝不限地區（dry_run_all_regions.py 會這樣用）
     title, agency = _nfkc(item)
     text  = title + agency
