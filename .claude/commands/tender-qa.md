@@ -12,7 +12,7 @@ description: 標案爬蟲每日健康監測 — 檢查狀況、debug 問題、�
 
 - `scraper.py` 每日由 Make.com 觸發 GitHub Actions（`daily.yml`，約台灣時間 10:37）執行，爬 13 個來源，推播 LINE OA broadcast
 - 篩選為兩層：`GLOBAL_FILTER`（regions / whitelist / blacklist，位於 `scraper.py` 頂部）+ `DATE_WINDOW_DAYS = 10` 日期窗
-- 業務目標：**雙北地區的公有不動產「租賃／標租」案件**。停車場、自動販賣機、工程採購、勞務採購都不是目標
+- 業務目標：**雙北地區的公有不動產「租賃／標租」案件**。停車場標租也是目標（要推）；自動販賣機、工程採購、勞務採購都不是目標
 - `sent_log.json` 保留 30 天執行記錄，`daily_report.json` 為 log_checker 產出，`state.json` 為去重記錄（每來源 300 筆）
 - `.github/workflows/daily.yml` **沒有 cron**，只有 `workflow_dispatch`
 
@@ -40,7 +40,7 @@ python qa_report.py --days 7
 6. 某來源 `fetched` 相較 7 天平均暴跌超過 50% 或暴增超過 3 倍 → ⚠️
 
 **C. 品質層面**
-7. 近 7 天推播的標題中，有沒有應該被黑名單擋掉卻漏網的（停車、場地短期、工程、採購類）
+7. 近 7 天推播的標題中，有沒有應該被黑名單擋掉卻漏網的（場地短期、工程、採購類；停車場是目標，不算漏網）
 8. 有沒有標題看起來是**分類名稱或導覽文**而非真正案名（如「招標公告」「更多訊息」「本頁面…」）
 9. 有沒有 `url` 指向列表頁而非個別公告頁
 10. 有沒有 `date` 欄位為空、導致日期窗被跳過放行的項目
