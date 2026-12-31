@@ -1714,57 +1714,6 @@ def _unknown_messages(results: dict) -> list[dict]:
     return out
 
 
-# LINE 的上限：carousel 12 張、50 KB；網址 1000 字。大小抓 45 KB 留餘裕，超過就拆成下一則訊息
-PER_BUBBLE         = 10
-MAX_BUBBLES        = 12
-MAX_CAROUSEL_BYTES = 45 * 1024
-
-
-def _source_bubbles(src: dict, items: list[dict]) -> list[dict]:
-    """單一來源的精簡卡片：每筆一段文字「月/日 案名」，點了開公告。"""
-    chunks  = [items[i:i + PER_BUBBLE] for i in range(0, len(items), PER_BUBBLE)]
-    bubbles = []
-    for n, chunk in enumerate(chunks, 1):
-        rows = []
-        for item in chunk:
-            url = item.get("url") or ""
-            if not url.startswith("http") or len(url) > 1000:
-                url = src["url"]
-            iso   = normalize_date(item.get("date", ""))
-            spans = [{"type": "span", "text": f"{_md(iso)}  ", "color": "#9ca3af", "size": "xs"}] if iso else []
-            spans.append({"type": "span", "text": (item.get("title") or "（無標題）")[:60], "color": "#1d4ed8"})
-            rows.append({"type": "text", "size": "sm", "wrap": True, "margin": "lg",
-                         "contents": spans, "action": {"type": "uri", "uri": url}})
-        page = f"（{n}/{len(chunks)}）" if len(chunks) > 1 else ""
-        bubbles.append({
-            "type": "bubble",
-            "header": {"type": "box", "layout": "vertical", "backgroundColor": "#1d4ed8", "paddingAll": "14px",
-                       "contents": [{"type": "text", "text": f"{src['name']}　{len(items)} 筆{page}",
-                                     "color": "#ffffff", "weight": "bold", "size": "md", "wrap": True}]},
-            "body": {"type": "box", "layout": "vertical", "paddingAll": "14px", "paddingTop": "4px", "contents": rows},
-            "footer": {"type": "box", "layout": "vertical", "paddingAll": "6px",
-                       "contents": [{"type": "button", "style": "link", "height": "sm",
-                                     "action": {"type": "uri", "label": "前往原始網頁", "uri": src["url"]}}]},
-        })
-    return bubbles
-
-
-def _pack_carousels(bubbles: list[dict], alt: str) -> list[dict]:
-    """把卡片裝進最少則數的 carousel，每則都不超過張數與大小上限。"""
-    groups: list[list[dict]] = []
-    size = 0
-    for b in bubbles:
-        n = len(json.dumps(b).encode()) + 2   # requests 送出時中文會跳脫成 \uXXXX，用同樣方式計算
-        if not groups or len(groups[-1]) >= MAX_BUBBLES or size + n > MAX_CAROUSEL_BYTES:
-            groups.append([])
-            size = 100
-        groups[-1].append(b)
-        size += n
-    return [{"type": "flex", "altText": alt + (f"（{i}/{len(groups)}）" if len(groups) > 1 else ""),
-             "contents": g[0] if len(g) == 1 else {"type": "carousel", "contents": g}}
-            for i, g in enumerate(groups, 1)]
-
-
 def build_line_messages(results: dict, run_time: str, original_date: str = "",
                         watch: dict | None = None) -> list[dict]:
     today        = original_date or date.today().strftime("%Y/%m/%d")
@@ -1792,11 +1741,64 @@ def build_line_messages(results: dict, run_time: str, original_date: str = "",
     messages.append({"type": "text", "text": "\n".join(lines)})
     messages += _unknown_messages(results)
 
-    # 所有來源合併成左右滑的卡片（每個來源一張，超過 PER_BUBBLE 筆就多張）
-    bubbles = []
+    # 各機關 Flex Message（只顯示通過日期篩選的標案）
     for src in SOURCES:
-        bubbles += _source_bubbles(src, results.get(src["name"], {}).get("notify", []))
-    messages += _pack_carousels(bubbles, f"🆕 政府標案 {today}：{total_notify} 筆新標案")
+        name      = src["name"]
+        new_items = results.get(name, {}).get("notify", [])
+        if not new_items: continue
+
+        # 每張卡片最多 10 筆，超過就分成多張卡片放進 carousel（以前只顯示前 10 筆，後面的被截掉）
+        PER_BUBBLE = 10
+        chunks = [new_items[i:i + PER_BUBBLE] for i in range(0, len(new_items), PER_BUBBLE)][:12]
+        bubbles = []
+        for ci, chunk in enumerate(chunks):
+            body_contents = []
+            for item in chunk:
+                title = item.get("title", "（無標題）")[:60]
+                dt    = item.get("date", "")
+                url   = item.get("url", src["url"])
+                if not url or not url.startswith("http"):
+                    url = src["url"]
+
+                title_obj = {"type": "text", "text": f"🔗 {title}", "size": "sm", "color": "#1d4ed8", "wrap": True}
+                row = {
+                    "type": "box", "layout": "vertical", "margin": "md",
+                    "action": {"type": "uri", "uri": url},
+                    "contents": [title_obj],
+                }
+                if dt:
+                    row["contents"].append({"type": "text", "text": f"📅 {dt}", "size": "xs", "color": "#9ca3af", "margin": "xs"})
+                body_contents.append(row)
+                body_contents.append({"type": "separator", "margin": "md", "color": "#f3f4f6"})
+
+            if body_contents and body_contents[-1].get("type") == "separator":
+                body_contents.pop()
+
+            sub = f"近期新增 {len(new_items)} 筆"
+            if len(chunks) > 1:
+                sub += f"（{ci + 1}/{len(chunks)}，往右滑看更多）"
+            bubbles.append({
+                "type": "bubble",
+                "header": {
+                    "type": "box", "layout": "vertical", "backgroundColor": "#1d4ed8", "paddingAll": "16px",
+                    "contents": [
+                        {"type": "text", "text": name, "color": "#ffffff", "weight": "bold", "size": "md"},
+                        {"type": "text", "text": sub, "color": "#bfdbfe", "size": "sm", "margin": "xs", "wrap": True},
+                    ],
+                },
+                "body": {"type": "box", "layout": "vertical", "paddingAll": "16px", "contents": body_contents},
+                "footer": {
+                    "type": "box", "layout": "vertical", "backgroundColor": "#f9fafb", "paddingAll": "10px",
+                    "contents": [{"type": "button", "style": "link", "color": "#1d4ed8", "height": "sm",
+                                  "action": {"type": "uri", "label": "前往原始網頁", "uri": src["url"]}}],
+                },
+            })
+
+        messages.append({
+            "type": "flex",
+            "altText": f"🆕 {name}：{len(new_items)} 筆新標案",
+            "contents": bubbles[0] if len(bubbles) == 1 else {"type": "carousel", "contents": bubbles},
+        })
 
     if watch:
         messages += _watch_bubbles(watch)
