@@ -96,6 +96,16 @@ Header 的 Name 請用鍵盤輸入。從對話複製貼上可能帶到看不見�
 檢查：模組 4b 的 Data 要有 `id="tpam"`；模組 6b 回 201。爬蟲 log 會出現 `[政府採購網/招標/停車] …_parking.html：N 筆`。
 沒有這個檔案時爬蟲直接略過，不影響出租／標租。
 
+### 模組 4c、5c、6c：國家住都招標公告
+2026-12-30 起 GitHub 連國家住都會逾時（台灣瀏覽器正常），改由 Make 代抓。放在模組 7（觸發爬蟲）**之前**。
+在模組 4、5、6 上按右鍵 → Clone，只改：
+- 模組 4c URL：`https://www.hurc.org.tw/hurc/procurement`
+- 模組 5c content：`base64(` 模組 4c 的 **Data** `)`
+- 模組 6c URL 結尾：`_lease.html` 改成 `_hurc.html`；Body 放模組 5c 的 JSON string
+
+先單獨 Run once 模組 4c：Data 要有「採購案號」。如果也逾時，代表 Make 的 IP 同樣連不上，這個做法不適用。
+沒有這個檔案時，爬蟲會照舊直連。
+
 ### 模組 7：HTTP › Make a request（觸發爬蟲）
 | 欄位 | 值 |
 |---|---|
