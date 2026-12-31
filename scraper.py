@@ -93,6 +93,12 @@ GLOBAL_FILTER = {
 # 停車場委託經營案的標題通常沒有「出租／標租」，過不了 whitelist，另外放行（黑名單與地區照常套用）
 PARKING_OPERATION_RE = re.compile(r"停車.*(?:委託|委外|招標|公開徵求).*(?:經營|營運)|(?:委託|委外)(?:經營|營運).*停車")
 
+# 社會住宅／出租住宅的物業管理、代管、招租委託案（2026-12-31 起要推）：
+# 不受 whitelist 限制，也不受下面兩個黑名單詞限制；其他黑名單照常套用，一般大樓的物業管理仍擋掉
+SOCIAL_HOUSING_RE = re.compile(
+    r"包租代管|(?:社會住宅|社宅|出租住宅|租賃住宅).*(?:物業管理|事務管理|代管|招租|租賃住宅服務)")
+SOCIAL_HOUSING_EXEMPT = {"物業管理", "委託專業服務"}
+
 # ── 地點判斷（見 classify_location）──────────────────────────────────────────
 # 標題寫明外縣市、又沒有雙北地名時不推（例：臺北營業分處也管新竹的土地）
 OTHER_COUNTY_RE = re.compile(
@@ -1241,9 +1247,12 @@ def _passes_keywords(item: dict) -> bool:
     """只看白名單與黑名單，不看地區。"""
     title, _  = _nfkc(item)
     whitelist = GLOBAL_FILTER.get("whitelist", [])
-    if whitelist and not any(k in title for k in whitelist) and not PARKING_OPERATION_RE.search(title):
+    social    = bool(SOCIAL_HOUSING_RE.search(title))
+    if (whitelist and not any(k in title for k in whitelist)
+            and not PARKING_OPERATION_RE.search(title) and not social):
         return False
-    return not any(k in title for k in GLOBAL_FILTER.get("blacklist", []))
+    return not any(k in title for k in GLOBAL_FILTER.get("blacklist", [])
+                   if not (social and k in SOCIAL_HOUSING_EXEMPT))
 
 
 def passes_filters(item: dict) -> bool:

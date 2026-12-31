@@ -12,7 +12,7 @@ description: 標案爬蟲每日健康監測 — 檢查狀況、debug 問題、�
 
 - `scraper.py` 每日由 Make.com 觸發 GitHub Actions（`daily.yml`，約台灣時間 10:37）執行，爬 13 個來源，推播 LINE OA broadcast
 - 篩選為兩層：`GLOBAL_FILTER`（regions / whitelist / blacklist，位於 `scraper.py` 頂部）+ `DATE_WINDOW_DAYS = 10` 日期窗
-- 業務目標：**全台公有不動產「租賃／標租」案件**（2026-12-30 起不限雙北，`TAIPEI_ONLY = False`；外縣市案件不算誤推）。停車場標租也是目標（要推）；自動販賣機、工程採購、勞務採購都不是目標
+- 業務目標：**全台公有不動產「租賃／標租」案件**（2026-12-30 起不限雙北，`TAIPEI_ONLY = False`；外縣市案件不算誤推）。停車場標租也是目標（要推）；社會住宅／出租住宅的物業管理、代管、招租委託案也是目標（2026-12-31 起要推）；自動販賣機、工程採購、其他勞務採購都不是目標
 - `sent_log.json` 保留 30 天執行記錄，`daily_report.json` 為 log_checker 產出，`state.json` 為去重記錄（每來源 300 筆）
 - `.github/workflows/daily.yml` **沒有 cron**，只有 `workflow_dispatch`
 
