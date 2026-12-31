@@ -395,17 +395,17 @@ def parse_taipei_uro() -> list[dict]:
     return items
 
 
-def _hurc_cached_html() -> str | None:
-    """Make 代抓的國家住都招標公告頁（pcc_cache/YYYY-MM-DD_HHmm_hurc.html），取今天或昨天最新一份。
-    內容不是招標公告頁（錯誤頁、空檔）就當作沒有，改為直連。"""
+def _site_cached_html(key: str, name: str, marker: str) -> str | None:
+    """Make 代抓的網頁（pcc_cache/YYYY-MM-DD_HHmm_<key>.html），取今天或昨天最新一份。
+    內容沒有 marker（錯誤頁、空檔）就當作沒有，改為直連。"""
     for d in (date.today() + timedelta(days=1), date.today(), date.today() - timedelta(days=1)):
-        files = sorted(PCC_CACHE_DIR.glob(f"{d.isoformat()}*_hurc.html"))
+        files = sorted(PCC_CACHE_DIR.glob(f"{d.isoformat()}*_{key}.html"))
         if files:
             html = files[-1].read_text(encoding="utf-8", errors="replace")
-            if "採購案號" in html and "<table" in html:
-                log.info(f"  [國家住宅及都市更新中心] 使用 Make 代抓的 {files[-1].name}")
+            if marker in html:
+                log.info(f"  [{name}] 使用 Make 代抓的 {files[-1].name}")
                 return html
-            log.warning(f"  [國家住宅及都市更新中心] {files[-1].name} 不是招標公告頁，改為直連")
+            log.warning(f"  [{name}] {files[-1].name} 內容不對（{len(html)} 字），改為直連")
             return None
     return None
 
@@ -417,7 +417,7 @@ def parse_hurc() -> list[dict]:
     BASE = "https://www.hurc.org.tw"
     URL  = f"{BASE}/hurc/procurement"
     # 2026-12-30 起 GitHub Actions 連這個網站會逾時（台灣瀏覽器正常），優先讀 Make 代抓的 *_hurc.html
-    html = _hurc_cached_html()
+    html = _site_cached_html("hurc", "國家住宅及都市更新中心", "採購案號")
     if html is None:
         r = get(URL)
         if not r: return []
@@ -463,16 +463,18 @@ def parse_hurc() -> list[dict]:
     return items
 
 
-def _parse_announce_list(url: str, base: str, name: str, agency: str) -> list[dict]:
+def _parse_announce_list(url: str, base: str, name: str, agency: str, html: str | None = None) -> list[dict]:
     """通用公告列表 parser（給沒有固定 selector 的來源用）：
     找每個文字 ≥6 字的 <a href>，往上最多 4 層找同一列（tr/li/div/article）裡的日期；
     有日期才收（導覽列、頁尾連結沒有日期，會自然被排除）。都抓不到再交給 Claude fallback。
     agency 帶市名：住都中心的案名常寫「本中心」「OO社宅」而不寫台北／新北，否則會被 regions 擋掉。
     """
-    r = get(url)
-    if not r: return []
+    if html is None:
+        r = get(url)
+        if not r: return []
+        html = r.text
     from bs4 import BeautifulSoup
-    soup = BeautifulSoup(r.text, "lxml")
+    soup = BeautifulSoup(html, "lxml")
     items, seen = [], set()
     for a in soup.find_all("a", href=True):
         title = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
@@ -513,7 +515,8 @@ def parse_thurc() -> list[dict]:
     """臺北市住宅及都市更新中心：採購公告 kind=1（結構未實測，用通用 parser）。"""
     return _parse_announce_list(
         "https://thurc.org.taipei/ThurcTaipei/Portal/Procurement?kind=1",
-        "https://thurc.org.taipei", "臺北市住都中心", "臺北市住都中心")
+        "https://thurc.org.taipei", "臺北市住都中心", "臺北市住都中心",
+        _site_cached_html("thurc", "臺北市住都中心", "<a "))   # GitHub 直連常逾時
 
 
 # 國有財產署 4 個類別頁面（北區分署）
