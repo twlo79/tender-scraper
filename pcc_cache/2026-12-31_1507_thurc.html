@@ -1,0 +1,777 @@
+<!doctype html>
+<html class="no-js" lang="zh-Hant-TW">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&#x63A1;&#x8CFC;&#x5C08;&#x5340;&#xFF5C;&#x81FA;&#x5317;&#x5E02;&#x4F4F;&#x5B85;&#x53CA;&#x90FD;&#x5E02;&#x66F4;&#x65B0;&#x4E2D;&#x5FC3;</title>
+    <meta name="description" content="&#x67E5;&#x8A62;&#x81FA;&#x5317;&#x5E02;&#x4F4F;&#x5B85;&#x53CA;&#x90FD;&#x5E02;&#x66F4;&#x65B0;&#x4E2D;&#x5FC3;&#x63A1;&#x8CFC;&#x516C;&#x544A;&#x3001;&#x62DB;&#x6A19;&#x8CC7;&#x8A0A;&#x8207;&#x6848;&#x4EF6;&#x9032;&#x5EA6;&#x3002;" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/ThurcTaipei/assets/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/ThurcTaipei/assets/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/ThurcTaipei/assets/favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="/ThurcTaipei/assets/favicon_io/site.webmanifest">
+    <link rel="shortcut icon" href="/ThurcTaipei/assets/favicon_io/favicon.ico">
+    <link rel="canonical" href="https://thurc.org.taipei/ThurcTaipei/Portal/Procurement" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="&#x81FA;&#x5317;&#x5E02;&#x4F4F;&#x5B85;&#x53CA;&#x90FD;&#x5E02;&#x66F4;&#x65B0;&#x4E2D;&#x5FC3;" />
+    <meta property="og:title" content="&#x63A1;&#x8CFC;&#x5C08;&#x5340;&#xFF5C;&#x81FA;&#x5317;&#x5E02;&#x4F4F;&#x5B85;&#x53CA;&#x90FD;&#x5E02;&#x66F4;&#x65B0;&#x4E2D;&#x5FC3;" />
+    <meta property="og:description" content="&#x67E5;&#x8A62;&#x81FA;&#x5317;&#x5E02;&#x4F4F;&#x5B85;&#x53CA;&#x90FD;&#x5E02;&#x66F4;&#x65B0;&#x4E2D;&#x5FC3;&#x63A1;&#x8CFC;&#x516C;&#x544A;&#x3001;&#x62DB;&#x6A19;&#x8CC7;&#x8A0A;&#x8207;&#x6848;&#x4EF6;&#x9032;&#x5EA6;&#x3002;" />
+    <meta property="og:url" content="https://thurc.org.taipei/ThurcTaipei/Portal/Procurement" />
+    <meta property="og:image" content="https://thurc.org.taipei/ThurcTaipei/portal-assets/img/brand-logo.png" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="&#x63A1;&#x8CFC;&#x5C08;&#x5340;&#xFF5C;&#x81FA;&#x5317;&#x5E02;&#x4F4F;&#x5B85;&#x53CA;&#x90FD;&#x5E02;&#x66F4;&#x65B0;&#x4E2D;&#x5FC3;" />
+    <meta name="twitter:description" content="&#x67E5;&#x8A62;&#x81FA;&#x5317;&#x5E02;&#x4F4F;&#x5B85;&#x53CA;&#x90FD;&#x5E02;&#x66F4;&#x65B0;&#x4E2D;&#x5FC3;&#x63A1;&#x8CFC;&#x516C;&#x544A;&#x3001;&#x62DB;&#x6A19;&#x8CC7;&#x8A0A;&#x8207;&#x6848;&#x4EF6;&#x9032;&#x5EA6;&#x3002;" />
+    <meta name="twitter:image" content="https://thurc.org.taipei/ThurcTaipei/portal-assets/img/brand-logo.png" />
+        <script type="application/ld&#x2B;json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"\u9996\u9801","item":"https://thurc.org.taipei/ThurcTaipei/"},{"@type":"ListItem","position":2,"name":"\u63A1\u8CFC\u5C08\u5340","item":"https://thurc.org.taipei/ThurcTaipei/Portal/Procurement"}]}</script>
+    <script>
+        window.PATH_BASE = '/ThurcTaipei';
+        const origin = location.origin;
+        if (origin.includes('projects.geosense.tw')) {
+            window.API_BASE = '/ThurcTaipeiAPI';
+        } else {
+            window.API_BASE = 'https://thurc.org.taipei/ThurcTaipeiAPI';
+        }
+    </script>
+
+    <script>
+        // CSRF 防護及 API 驗證狀態導向：狀態變更請求附加標頭，401 回登入，密碼到期回應前往變更頁。
+        (function () {
+            const _origFetch = window.fetch;
+            const _safe = { GET: 1, HEAD: 1 };
+            let _authRedirecting = false;
+
+            function isPasswordChangePage() {
+                return /\/PasswordChangeRequired\/?$/i.test(window.location.pathname);
+            }
+
+            function normalizePath(path) {
+                return (path || '').replace(/\/+$/, '').toLowerCase();
+            }
+
+            // 是否已在登入頁：以正規化後的完整路徑比對（忽略大小寫與尾端斜線，非子字串比對），避免導回自身造成刷頁迴圈。
+            function isOnLoginPage() {
+                const loginPath = normalizePath((window.PATH_BASE || '') + '/Login');
+                return normalizePath(window.location.pathname) === loginPath;
+            }
+
+            function getResponseCode(data) {
+                if (!data || typeof data !== 'object') return '';
+                const details = data.Data || data.data;
+                return data.Code || data.code || details?.Code || details?.code || '';
+            }
+
+            async function handleApiAuthResponse(response, suppressUnauthorized) {
+                if (_authRedirecting || isPasswordChangePage()) return;
+
+                if (response.status === 401) {
+                    // 呼叫端明確抑制（如身分探測），或已在登入頁時不導向，避免無限刷頁。
+                    if (suppressUnauthorized || isOnLoginPage()) return;
+                    _authRedirecting = true;
+                    window.location.href = window.PATH_BASE + '/Login';
+                    return;
+                }
+
+                let data = null;
+                try {
+                    data = await response.clone().json();
+                } catch (e) { /* 非 JSON 回應不需處理 */ }
+
+                // 僅在後端明確回傳 PASSWORD_CHANGE_REQUIRED 時導向，避免一般 403（權限不足／CSRF）被誤判。
+                if (getResponseCode(data) === 'PASSWORD_CHANGE_REQUIRED') {
+                    _authRedirecting = true;
+                    window.location.href = window.PATH_BASE + '/PasswordChangeRequired';
+                }
+            }
+
+            window.handlePortalApiAuthResponse = handleApiAuthResponse;
+            window.fetch = function (input, init) {
+                const url = typeof input === 'string' ? input : (input && input.url) || '';
+                const isApiRequest = url.indexOf('/api/') !== -1;
+                // 消費請求層的抑制旗標，且不得傳入原生 fetch 的 RequestInit。
+                let suppressUnauthorized = false;
+                if (init && init.suppressUnauthorizedRedirect) {
+                    suppressUnauthorized = true;
+                    delete init.suppressUnauthorizedRedirect;
+                }
+                try {
+                    const method = ((init && init.method) || (typeof input !== 'string' && input && input.method) || 'GET').toUpperCase();
+                    if (isApiRequest && !_safe[method]) {
+                        init = init || {};
+                        const headers = new Headers(init.headers || (typeof input !== 'string' && input && input.headers) || {});
+                        if (!headers.has('X-Requested-With')) {
+                            headers.set('X-Requested-With', 'XMLHttpRequest');
+                        }
+                        init.headers = headers;
+                    }
+                } catch (e) { /* 靜默失敗，不影響原始請求 */ }
+
+                return _origFetch.call(this, input, init).then(async function (response) {
+                    if (isApiRequest) await handleApiAuthResponse(response, suppressUnauthorized);
+                    return response;
+                });
+            };
+        })();
+    </script>
+
+    <!-- jQuery -->
+    <script src="/ThurcTaipei/portal-assets/vendor/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap 5.3.8 -->
+    <link rel="stylesheet" href="/ThurcTaipei/portal-assets/vendor/bootstrap-5.3.8/dist/css/bootstrap.min.css">
+    <script src="/ThurcTaipei/portal-assets/vendor/bootstrap-5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="/ThurcTaipei/portal-assets/vendor/fontawesome-free-7.0.1-web-s/css/all.min.css">
+    <!-- Fancybox -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.0/dist/fancybox/fancybox.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.0/dist/fancybox/fancybox.umd.js"></script>
+    <!-- Vue 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- 自訂 -->
+    <link rel="stylesheet" href="/ThurcTaipei/portal-assets/css/main.css?v=sJNU93SwQVoLPXn3lnfHIMGWvxtQTMMFrOZJBRKimMI">
+    <!-- 公文階層清單樣式（僅在有 gongwen-content class 的內容區作用） -->
+    <link rel="stylesheet" href="/ThurcTaipei/shared-assets/css/gongwen-list.css?v=mU8LcH5pyQBJ9iIPXVYqN7HcRCn211aTQFcA59lrqfA" />
+    <!-- 後台編輯器內容表格樣式（與編輯器一致的完整格線） -->
+    <link rel="stylesheet" href="/ThurcTaipei/portal-assets/css/rich-content.css?v=r6BRFpYpOCVFhnEhp3P8M60oeb5tXbhaJ6TL375SAvY" />
+    <script src="/ThurcTaipei/portal-assets/js/customJS.js"></script>
+    <!-- 共用元件 -->
+    <script src="/ThurcTaipei/portal-assets/js/components/go-top.js"></script>
+    <script src="/ThurcTaipei/portal-assets/js/components/tablist-keyboard.js"></script>
+
+    <style>
+        [v-cloak] {
+            display: none;
+        }
+    </style>
+
+    
+    
+</head>
+
+<body id="top">
+    <div b-ucuxzaoca9 class="wrapper">
+        <!-- 前往主要內容區塊之快速連結（無障礙 AA） -->
+        <a b-ucuxzaoca9 href="#AC"
+           class="btn btn-primary visually-hidden-focusable position-absolute top-0 start-0 ms-1 mt-1"
+           style="z-index: 1000;"
+           title="跳到主要內容"
+           tabindex="1">跳到主要內容</a>
+
+        <!-- Top -->
+        <div b-ucuxzaoca9 class="top">
+            <!-- 上方功能列 -->
+            <div b-ucuxzaoca9 class="topbar">
+                <div b-ucuxzaoca9 class="topbar-inner">
+                    <div b-ucuxzaoca9 class="start">
+                        <!--上方功能區導盲磚-->
+                        <a b-ucuxzaoca9 href="#AU" id="AU" name="U" title="上方功能區塊" accesskey="U"><span b-ucuxzaoca9 class="visually-hidden">上方功能區塊</span><span b-ucuxzaoca9 aria-hidden="true">:::</span></a>
+                    </div>
+                    <div b-ucuxzaoca9 class="end">
+                        <a b-ucuxzaoca9 href="/ThurcTaipei/sitemap" class="sitemap">
+                            <img src="/ThurcTaipei/portal-assets/img/icon-sitemap.svg" alt="" aria-hidden="true">
+                            網站導覽
+                        </a>
+                        <div b-ucuxzaoca9 class="top-social d-none d-sm-flex gap-2">
+                            <a b-ucuxzaoca9 href="https://www.facebook.com/thurc.taipei/?locale=zh_TW" target="_blank" rel="noopener noreferrer" title="Facebook（另開新視窗）">
+                                <img src="/ThurcTaipei/portal-assets/img/top-social-fb.svg" alt="Facebook">
+                            </a>
+                            <a b-ucuxzaoca9 href="https://www.instagram.com/taipei.hurc/" target="_blank" rel="noopener noreferrer" title="Instagram（另開新視窗）">
+                                <img src="/ThurcTaipei/portal-assets/img/top-social-ig.svg" alt="Instagram">
+                            </a>
+                            <a b-ucuxzaoca9 href="https://www.youtube.com/channel/UCsazXct7v0kwzh5aW8mSPWQ" target="_blank" rel="noopener noreferrer" title="YouTube（另開新視窗）">
+                                <img src="/ThurcTaipei/portal-assets/img/top-social-yt.svg" alt="YouTube">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Header -->
+            <header b-ucuxzaoca9 class="header" role="banner">
+                <div b-ucuxzaoca9 class="header-inner">
+                    <!-- Start -->
+                    <div b-ucuxzaoca9 class="start">
+                        <h1 b-ucuxzaoca9 class="brand">
+                            <a b-ucuxzaoca9 href="/ThurcTaipei/"
+                               title="回首頁">
+                                <img src="/ThurcTaipei/portal-assets/img/brand-logo.png" alt="臺北市住宅及都市更新中心">
+                            </a>
+                        </h1>
+                    </div>
+                    <!-- End -->
+                    <div b-ucuxzaoca9 class="end">
+                        <!-- 手機版漢堡 -->
+                        <div b-ucuxzaoca9 class="d-lg-none">
+                            <button b-ucuxzaoca9 class="ham-mobile"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#menuCollapse"
+                                    aria-expanded="false"
+                                    aria-controls="menuCollapse"
+                                    aria-label="主選單開關"
+                                    type="button">
+                                <img src="/ThurcTaipei/portal-assets/img/ham-mobile.svg" alt="" aria-hidden="true">
+                                <img src="/ThurcTaipei/portal-assets/img/ham-mobile-close.svg" alt="" aria-hidden="true">
+                            </button>
+                        </div>
+
+                        <!-- Menu collapse -->
+                        <nav b-ucuxzaoca9 class="menu-collapse" aria-label="主選單">
+                            <div b-ucuxzaoca9 class="collapse d-lg-block" id="menuCollapse">
+                                <div b-ucuxzaoca9 class="menu-collapse-inner">
+                                    <ul b-ucuxzaoca9 class="menu">
+                                            <!-- 靜態選單 fallback -->
+                                            <li b-ucuxzaoca9><a b-ucuxzaoca9 class="menu-link " href="/ThurcTaipei/Portal/AboutUs">關於我們</a></li>
+                                            <li b-ucuxzaoca9><a b-ucuxzaoca9 class="menu-link " href="/ThurcTaipei/Portal/News">訊息公告</a></li>
+                                            <li b-ucuxzaoca9><a b-ucuxzaoca9 class="menu-link " href="/ThurcTaipei/Portal/Careers">人才招募</a></li>
+                                            <li b-ucuxzaoca9><a b-ucuxzaoca9 class="menu-link " href="/ThurcTaipei/Portal/UrbanRegeneration">都市更新</a></li>
+                                            <li b-ucuxzaoca9><a b-ucuxzaoca9 class="menu-link " href="/ThurcTaipei/Portal/AssetManagement">住宅專區</a></li>
+                                            <li b-ucuxzaoca9><a b-ucuxzaoca9 class="menu-link active" href="/ThurcTaipei/Portal/Procurement">採購專區</a></li>
+                                            <li b-ucuxzaoca9><a b-ucuxzaoca9 class="menu-link " href="/ThurcTaipei/Portal/PublicInformation">公開資訊</a></li>
+                                    </ul>
+
+                                    <!-- 登入/會員區塊 -->
+                                    <div b-ucuxzaoca9 class="header-auth" id="headerAuth">
+                                        <!-- 未登入（SSR 未登入時顯示） -->
+                                        <a b-ucuxzaoca9 id="authLoginBtn" href="/ThurcTaipei/Login" class="btn-login" style="">登入/註冊</a>
+                                        <!-- 已登入（SSR 已登入時預先顯示，JS 再補齊 email／後台權限） -->
+                                        <div b-ucuxzaoca9 id="authUserMenu" class="dropdown" style="display:none;">
+                                            <button b-ucuxzaoca9 class="btn-member" type="button"
+                                                    data-bs-toggle="dropdown" aria-expanded="false"
+                                                    aria-label="會員選單">
+                                                <img class="icon-default" src="/ThurcTaipei/portal-assets/img/icon-user.svg" alt="" aria-hidden="true">
+                                                <img class="icon-inverted" src="/ThurcTaipei/portal-assets/img/icon-user-inverted.svg" alt="" aria-hidden="true">
+                                                <span b-ucuxzaoca9 id="authUserName"></span>
+                                            </button>
+                                            <ul b-ucuxzaoca9 class="dropdown-menu dropdown-menu-end member-dropdown">
+                                                <li b-ucuxzaoca9 class="member-dropdown-info">
+                                                    <div b-ucuxzaoca9 class="member-name" id="authDropdownName"></div>
+                                                    <div b-ucuxzaoca9 class="member-email" id="authDropdownEmail"></div>
+                                                </li>
+                                                <li b-ucuxzaoca9><hr b-ucuxzaoca9 class="dropdown-divider divider-bold"></li>
+                                                <li b-ucuxzaoca9>
+                                                    <a b-ucuxzaoca9 class="dropdown-item member-dropdown-link"
+                                                       href="/ThurcTaipei/Profile">
+                                                        帳號資料管理 <i b-ucuxzaoca9 class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                                                    </a>
+                                                </li>
+                                                <li b-ucuxzaoca9><hr b-ucuxzaoca9 class="dropdown-divider"></li>
+                                                <li b-ucuxzaoca9 class="member-dropdown-category">人才招募</li>
+                                                <li b-ucuxzaoca9>
+                                                    <a b-ucuxzaoca9 class="dropdown-item member-dropdown-link" href="/ThurcTaipei/Portal/CareersApplyQuery">
+                                                        投遞進度查詢 <i b-ucuxzaoca9 class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                                                    </a>
+                                                </li>
+                                                <li b-ucuxzaoca9 class="member-dropdown-category">場地租借</li>
+                                                <li b-ucuxzaoca9>
+                                                    <a b-ucuxzaoca9 class="dropdown-item member-dropdown-link" href="/ThurcTaipei/Portal/VenueRentalApplyQuery">
+                                                        租借進度查詢 <i b-ucuxzaoca9 class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                                                    </a>
+                                                </li>
+                                                <li b-ucuxzaoca9 id="authManageItem" style="display:none;">
+                                                    <hr b-ucuxzaoca9 class="dropdown-divider divider-bold">
+                                                    <a b-ucuxzaoca9 class="dropdown-item member-dropdown-link"
+                                                       href="/ThurcTaipei/Manage">
+                                                        後台管理 <i b-ucuxzaoca9 class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                                                    </a>
+                                                </li>
+                                                <li b-ucuxzaoca9><hr b-ucuxzaoca9 class="dropdown-divider divider-bold"></li>
+                                                <li b-ucuxzaoca9>
+                                                    <a b-ucuxzaoca9 class="dropdown-item member-dropdown-logout"
+                                                       href="#"
+                                                       onclick="doPortalLogout(); return false;">登出</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+            </header>
+        </div>
+
+        <!-- Center -->
+        <div b-ucuxzaoca9 class="center">
+            <!-- 主要內容區塊導盲磚 -->
+            <a b-ucuxzaoca9 href="#AC" id="AC" name="C" title="主要內容區塊" accesskey="C"><span b-ucuxzaoca9 class="visually-hidden">主要內容區塊</span><span b-ucuxzaoca9 aria-hidden="true">:::</span></a>
+
+            <main b-ucuxzaoca9 role="main">
+                
+<!-- 麵包屑 -->
+<div class="page-inner py-0">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/ThurcTaipei">首頁</a></li>
+            <li class="breadcrumb-item active" aria-current="page">採購專區</li>
+        </ol>
+    </nav>
+</div>
+
+<!-- 頁面標頭 -->
+<div class="page-header">
+    <div class="page-header__inner">
+        <img class="page-header__icon" src="/ThurcTaipei/portal-assets/img/icon-news-big.svg" alt="" width="60" height="60">
+        <h2 class="page-header__title">採購專區</h2>
+    </div>
+</div>
+
+<!-- 搜尋工具列 -->
+<form method="get" class="search-toolbar" role="search" aria-label="採購專區搜尋">
+    <div class="search-toolbar__inner">
+        <div class="search-toolbar__fields">
+            <select name="kind" class="form-select w-auto flex-grow-1 flex-lg-grow-0" aria-label="選擇公告類別">
+                <option value="">公告類別</option>
+                    <option value="1" selected="selected">&#x62DB;&#x6A19;&#x516C;&#x544A;</option>
+                    <option value="2">&#x6C7A;&#x6A19;&#x516C;&#x544A;</option>
+                    <option value="3">&#x7121;&#x6CD5;&#x6C7A;&#x6A19;&#x516C;&#x544A;</option>
+                    <option value="9">&#x6B77;&#x53F2;&#x62DB;&#x6A19;&#x516C;&#x544A;</option>
+                    <option value="4">&#x5176;&#x4ED6;&#x516C;&#x544A;</option>
+            </select>
+            <select name="nature" class="form-select w-auto flex-grow-1 flex-lg-grow-0" aria-label="選擇招標性質">
+                <option value="0" selected="selected">招標性質</option>
+                    <option value="1">&#x8CA1;&#x7269;</option>
+                    <option value="2">&#x5DE5;&#x7A0B;</option>
+                    <option value="3">&#x52DE;&#x52D9;</option>
+                    <option value="4">&#x5176;&#x4ED6;</option>
+            </select>
+            <select name="category" class="form-select w-auto flex-grow-1 flex-lg-grow-0" aria-label="選擇招標類型">
+                <option value="0" selected="selected">招標類型</option>
+                    <option value="1">&#x4E00;&#x822C;&#x8A62;&#x6BD4;&#x8B70;</option>
+                    <option value="2">&#x516C;&#x958B;&#x62DB;&#x6A19;</option>
+                    <option value="3">&#x516C;&#x958B;&#x5FB5;&#x6C42;</option>
+                    <option value="4">&#x653F;&#x5E9C;&#x63A1;&#x8CFC;</option>
+            </select>
+            <input type="text" name="keyword" class="form-control w-auto flex-grow-1" size="20" placeholder="請輸入案號或案名" aria-label="搜尋案號或案名">
+        </div>
+        <div class="search-toolbar__btn">
+            <button type="submit" class="action-btn action-btn--sm">搜尋</button>
+        </div>
+    </div>
+</form>
+
+    <!-- 分類瀏覽 -->
+    <!-- Mobile 分類選單 -->
+    <div class="page-inner py-0 pt-m d-flex d-md-none gap-s">
+        <select class="form-select flex-grow-1" aria-label="選擇公告分類" onchange="location.href=this.value">
+                <option value="/ThurcTaipei/Portal/Procurement?kind=1" selected="selected">&#x62DB;&#x6A19;&#x516C;&#x544A;</option>
+                <option value="/ThurcTaipei/Portal/Procurement?kind=2">&#x6C7A;&#x6A19;&#x516C;&#x544A;</option>
+                <option value="/ThurcTaipei/Portal/Procurement?kind=3">&#x7121;&#x6CD5;&#x6C7A;&#x6A19;&#x516C;&#x544A;</option>
+                <option value="/ThurcTaipei/Portal/Procurement?kind=9">&#x6B77;&#x53F2;&#x62DB;&#x6A19;&#x516C;&#x544A;</option>
+                <option value="/ThurcTaipei/Portal/Procurement?kind=4">&#x5176;&#x4ED6;&#x516C;&#x544A;</option>
+        </select>
+    </div>
+    <!-- 主要內容：sidebar + 表格 -->
+    <div class="page-inner d-flex gap-m py-m">
+        <!-- 左側 sidebar（desktop） -->
+        <div class="d-none d-md-block flex-shrink-0" style="width: clamp(120px, 20vw, 240px);">
+            <nav class="sidebar-nav" aria-label="採購公告分類">
+                <a href="/ThurcTaipei/Portal/Procurement" class="sidebar-nav__link ">全部公告</a>
+                    <a href="/ThurcTaipei/Portal/Procurement?kind=1" class="sidebar-nav__link active" aria-current="page">&#x62DB;&#x6A19;&#x516C;&#x544A;</a>
+                    <a href="/ThurcTaipei/Portal/Procurement?kind=2" class="sidebar-nav__link ">&#x6C7A;&#x6A19;&#x516C;&#x544A;</a>
+                    <a href="/ThurcTaipei/Portal/Procurement?kind=3" class="sidebar-nav__link ">&#x7121;&#x6CD5;&#x6C7A;&#x6A19;&#x516C;&#x544A;</a>
+                    <a href="/ThurcTaipei/Portal/Procurement?kind=9" class="sidebar-nav__link ">&#x6B77;&#x53F2;&#x62DB;&#x6A19;&#x516C;&#x544A;</a>
+                    <a href="/ThurcTaipei/Portal/Procurement?kind=4" class="sidebar-nav__link ">&#x5176;&#x4ED6;&#x516C;&#x544A;</a>
+            </nav>
+        </div>
+
+        <!-- 右側內容區 -->
+        <div class="flex-grow-1">
+            <div class="vstack gap-m">
+                <table class="data-table data-table--rwd" aria-label="&#x62DB;&#x6A19;&#x516C;&#x544A;列表">
+                    <thead class="data-table__head">
+                        <tr>
+                            <th scope="col">案號</th>
+                            <th scope="col">公告日期</th>
+                            <th scope="col">性質</th>
+                            <th scope="col">類型</th>
+                            <th scope="col">案名</th>
+                            <th scope="col" class="data-table__col-action">功能</th>
+                        </tr>
+                    </thead>
+                    <tbody class="data-table__body">
+                            <tr>
+                                <td colspan="6" class="text-center py-4 text-muted">查無資料</td>
+                            </tr>
+                    </tbody>
+                </table>
+                
+
+            </div>
+        </div>
+    </div>
+
+<!-- 頁尾區塊 -->
+<div class="content-footer-section content-footer-section--procurement"></div>
+
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer b-ucuxzaoca9 class="footer" role="contentinfo">
+            <div b-ucuxzaoca9 class="footer-inner">
+                <!-- 頁尾導盲磚 -->
+                <div b-ucuxzaoca9 class="visually-hidden-focusable accesskey-block">
+                    <a b-ucuxzaoca9 href="#AZ" id="AZ" title="下方選單連結區" accesskey="Z" name="Z">
+                        <span b-ucuxzaoca9 class="visually-hidden">下方選單連結區</span>
+                        <span b-ucuxzaoca9 aria-hidden="true">:::</span>
+                    </a>
+                </div>
+                <!-- Logo -->
+                <div b-ucuxzaoca9 class="footer-brand">
+                    <a b-ucuxzaoca9 href="/ThurcTaipei/" class="logo-link" title="回首頁">
+                        <img src="/ThurcTaipei/portal-assets/img/brand-logo-inverted.svg" alt="臺北市住宅及都市更新中心" class="logo">
+                    </a>
+                </div>
+                <!-- 選單連結 -->
+                <nav b-ucuxzaoca9 class="footer-nav" aria-label="頁尾選單">
+                    <a b-ucuxzaoca9 href="/ThurcTaipei/Portal/AboutUs">關於我們</a>
+                    <a b-ucuxzaoca9 href="/ThurcTaipei/Portal/News">訊息公告</a>
+                    <a b-ucuxzaoca9 href="/ThurcTaipei/Portal/Careers">人才招募</a>
+                    <a b-ucuxzaoca9 href="/ThurcTaipei/Portal/UrbanRegeneration">都市更新</a>
+                    <a b-ucuxzaoca9 href="/ThurcTaipei/Portal/AssetManagement">住宅專區</a>
+                    <a b-ucuxzaoca9 href="/ThurcTaipei/Portal/Procurement">採購專區</a>
+                    <a b-ucuxzaoca9 href="/ThurcTaipei/Portal/VenueRental">場地租借</a>
+                    <a b-ucuxzaoca9 href="/ThurcTaipei/Portal/PublicInformation">公開資訊</a>
+                </nav>
+                <!-- 社群連結 -->
+                <div b-ucuxzaoca9 class="footer-social">
+                    <a b-ucuxzaoca9 href="https://www.youtube.com/channel/UCsazXct7v0kwzh5aW8mSPWQ" target="_blank" rel="noopener noreferrer" title="YouTube（另開新視窗）">
+                        <img src="/ThurcTaipei/portal-assets/img/icon-social-media-yt.svg" alt="YouTube">
+                    </a>
+                    <a b-ucuxzaoca9 href="https://www.facebook.com/thurc.taipei/?locale=zh_TW" target="_blank" rel="noopener noreferrer" title="Facebook（另開新視窗）">
+                        <img src="/ThurcTaipei/portal-assets/img/icon-social-media-fb.svg" alt="Facebook">
+                    </a>
+                    <a b-ucuxzaoca9 href="https://www.instagram.com/taipei.hurc/" target="_blank" rel="noopener noreferrer" title="Instagram（另開新視窗）">
+                        <img src="/ThurcTaipei/portal-assets/img/icon-social-media-ig.svg" alt="Instagram">
+                    </a>
+                    <a b-ucuxzaoca9 href="#" data-bs-toggle="modal" data-bs-target="#newsletterModal" title="電子報訂閱設定">
+                        <img src="/ThurcTaipei/portal-assets/img/icon-social-media-others.svg" alt="電子報訂閱設定">
+                    </a>
+                </div>
+                <!-- 地址、電話、瀏覽器資訊與版權 -->
+                <div b-ucuxzaoca9 class="footer-description">
+                    <p b-ucuxzaoca9>地址：臺北市信義區福德街84巷50號1樓</p>
+                    <div b-ucuxzaoca9 class="footer-tel">
+                        <p b-ucuxzaoca9>都市更新業務 TEL：<a b-ucuxzaoca9 href="tel:+886225161855">(02)2516-1855</a></p>
+                        <p b-ucuxzaoca9>資產經營業務(社宅) TEL：<a b-ucuxzaoca9 href="tel:+886225925116">(02)2592-5116</a></p>
+                    </div>
+                    <p b-ucuxzaoca9>最佳瀏覽環境：Edge、Firefox 、Google Chrome，螢幕解析度1280*768以上</p>
+                    <p b-ucuxzaoca9>&copy;臺北市住宅及都市更新中心</p>
+                    <div b-ucuxzaoca9 class="mt-2">
+                        <a b-ucuxzaoca9 href="https://accessibility.moda.gov.tw/Applications/Detail?category=20260810091106" title="無障礙網站">
+                            <img src="/ThurcTaipei/portal-assets/img/accessibility-A.png" width="88" height="31" alt="通過A無障礙網頁檢測">
+                        </a>
+                    </div>
+
+<p class="footer-page-view-count">
+    網站瀏覽總次數：<span class="footer-page-view-count__value">824,535</span>
+</p>
+                </div>
+            </div>
+        </footer>
+        <!-- ========== 電子報訂閱設定彈窗 ========== -->
+        <div b-ucuxzaoca9 class="modal fade" id="newsletterModal" role="dialog" aria-modal="true" data-bs-backdrop="static" tabindex="-1" aria-labelledby="newsletterModalLabel" aria-hidden="true">
+            <div b-ucuxzaoca9 class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                <div b-ucuxzaoca9 class="modal-content">
+                    <div b-ucuxzaoca9 class="modal-header">
+                        <div b-ucuxzaoca9 class="modal-title" id="newsletterModalLabel">電子報訂閱設定</div>
+                        <button b-ucuxzaoca9 type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+                    </div>
+                    <div b-ucuxzaoca9 class="modal-body">
+                        <div b-ucuxzaoca9 id="newsletterGuestSection" class="vstack gap-s" style="display:none;">
+                            <p b-ucuxzaoca9 class="mb-0">電子報訂閱功能需登入會員後設定。</p>
+                            <p b-ucuxzaoca9 class="text-muted mb-0">若您尚未加入會員，請先完成註冊；登入後可直接設定都市更新與住宅專區電子報。</p>
+                            <div b-ucuxzaoca9 id="newsletterGuestNotice" class="alert alert-warning d-none mb-0" role="status" aria-live="polite"></div>
+                            <div b-ucuxzaoca9 class="d-flex flex-wrap gap-2 mt-2">
+                                <a b-ucuxzaoca9 class="action-btn action-btn--sm" href="/ThurcTaipei/Login">登入會員</a>
+                                <a b-ucuxzaoca9 class="action-btn action-btn--sm action-btn--outline" href="/ThurcTaipei/Register">註冊會員</a>
+                            </div>
+                        </div>
+
+                        <div b-ucuxzaoca9 id="newsletterMemberSection" class="vstack gap-s" style="display:none;">
+                            <p b-ucuxzaoca9 class="mb-0">請選擇您要接收的電子報類別，設定會套用於目前登入帳號。</p>
+                            <div b-ucuxzaoca9 class="text-muted">目前登入帳號：<span b-ucuxzaoca9 id="newsletterMemberEmail"></span></div>
+                            <div b-ucuxzaoca9 id="newsletterStatus" class="alert d-none mb-0" role="status" aria-live="polite"></div>
+                            <div b-ucuxzaoca9 class="vstack gap-2" role="group" aria-labelledby="newsletterModalLabel">
+                                <div b-ucuxzaoca9 class="form-check form-switch">
+                                    <input b-ucuxzaoca9 class="form-check-input" type="checkbox" role="switch"
+                                           id="layoutNewsletterUrbanToggle" onchange="toggleLayoutNewsletter('URBAN_RENEWAL', this.checked)"
+                                           aria-describedby="layoutNewsletterUrbanLabel">
+                                    <label b-ucuxzaoca9 class="form-check-label heading-7 fw-normal" for="layoutNewsletterUrbanToggle">
+                                        都市更新電子報（<span b-ucuxzaoca9 id="layoutNewsletterUrbanLabel">未訂閱</span>）
+                                    </label>
+                                </div>
+                                <div b-ucuxzaoca9 class="form-check form-switch">
+                                    <input b-ucuxzaoca9 class="form-check-input" type="checkbox" role="switch"
+                                           id="layoutNewsletterHousingToggle" onchange="toggleLayoutNewsletter('HOUSING', this.checked)"
+                                           aria-describedby="layoutNewsletterHousingLabel">
+                                    <label b-ucuxzaoca9 class="form-check-label heading-7 fw-normal" for="layoutNewsletterHousingToggle">
+                                        住宅專區電子報（<span b-ucuxzaoca9 id="layoutNewsletterHousingLabel">未訂閱</span>）
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div b-ucuxzaoca9 class="modal-footer">
+                        <button b-ucuxzaoca9 type="button" class="action-btn action-btn--sm action-btn--outline" data-bs-dismiss="modal">關閉</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 回到最上面 -->
+    <div b-ucuxzaoca9 class="go-top" aria-hidden="true">
+        <a b-ucuxzaoca9 href="#top" title="回到最上面" aria-label="回到最上面">TOP</a>
+    </div>
+
+    <script>
+        let portalProfile = null;
+        let portalAuthenticated = false;
+        let layoutNewsletterSaving = false;
+
+        function layoutIsOk(data) { return data && (data.StatusCode === 200 || data.statusCode === 200); }
+        function layoutGetData(data) { return data ? (data.Data || data.data) : null; }
+        function layoutGetMsg(data) { return data ? (data.Message || data.message || '操作失敗') : '操作失敗'; }
+
+        async function layoutApiCall(url, method = 'GET', body = null, suppressUnauthorizedRedirect = false) {
+            const opts = { method, credentials: 'include', headers: {} };
+            if (body) {
+                opts.headers['Content-Type'] = 'application/json';
+                opts.body = JSON.stringify(body);
+            }
+            if (suppressUnauthorizedRedirect) {
+                opts.suppressUnauthorizedRedirect = true;
+            }
+
+            const res = await fetch(url, opts);
+            let data = null;
+            try {
+                data = await res.json();
+            } catch (e) {
+                data = { StatusCode: res.status, Message: res.statusText || '操作失敗' };
+            }
+
+            if (data.StatusCode === undefined && data.statusCode === undefined) {
+                data.StatusCode = res.status;
+            }
+
+            return data;
+        }
+
+        async function refreshPortalProfile() {
+            try {
+                // 身分探測：匿名時會收到真實 401，需抑制全域導向，否則登入頁會不斷導回自身。
+                const data = await layoutApiCall(`${window.API_BASE}/api/Portal/GetProfile`, 'GET', null, true);
+                if (!layoutIsOk(data)) {
+                    portalProfile = null;
+                    portalAuthenticated = false;
+                    return null;
+                }
+
+                portalProfile = layoutGetData(data);
+                portalAuthenticated = !!portalProfile;
+                return portalProfile;
+            } catch (e) {
+                portalProfile = null;
+                portalAuthenticated = false;
+                return null;
+            }
+        }
+
+        function updatePortalHeader(profile) {
+            const loginBtn = document.getElementById('authLoginBtn');
+            const userMenu = document.getElementById('authUserMenu');
+            const manageItem = document.getElementById('authManageItem');
+
+            // 未登入（含匿名探測 401）：明確顯示登入按鈕、隱藏會員選單並清除 SSR 殘留身分。
+            if (!profile) {
+                if (loginBtn) loginBtn.style.display = '';
+                if (userMenu) userMenu.style.display = 'none';
+                if (manageItem) manageItem.style.display = 'none';
+                const userName = document.getElementById('authUserName');
+                const dropdownName = document.getElementById('authDropdownName');
+                const dropdownEmail = document.getElementById('authDropdownEmail');
+                if (userName) userName.textContent = '';
+                if (dropdownName) dropdownName.textContent = '';
+                if (dropdownEmail) dropdownEmail.textContent = '';
+                return;
+            }
+
+            const name = profile.NM_NAME || profile.Email || '會員';
+            const email = profile.Email || '';
+            const canManage = profile.YN_MANAGE_MENU === 'Y'
+                || profile.yn_MANAGE_MENU === 'Y'
+                || profile.ynManageMenu === 'Y'
+                || profile.YnManageMenu === 'Y';
+
+            loginBtn.style.display = 'none';
+            userMenu.style.display = '';
+            document.getElementById('authUserName').textContent = name;
+            document.getElementById('authDropdownName').textContent = name;
+            document.getElementById('authDropdownEmail').textContent = email;
+            manageItem.style.display = canManage ? '' : 'none';
+        }
+
+        // 檢查登入狀態並更新 header
+        (async function checkPortalAuth() {
+            const profile = await refreshPortalProfile();
+            updatePortalHeader(profile);
+        })();
+
+        // 前台 session 保活：分頁開啟且已登入時，定期續期 JWT Cookie，避免瀏覽／填表期間逾時掉線。
+        // 重用後台既有的 /api/Auth/KeepAlive（會重設 HttpOnly Cookie 效期）。採 fire-and-forget，未登入時忽略。
+        const PORTAL_KEEPALIVE_INTERVAL_MS = 5 * 60 * 1000;
+        async function portalKeepAlive() {
+            if (!portalAuthenticated || document.visibilityState !== 'visible') return;
+            try {
+                const response = await fetch(`${window.API_BASE}/api/Auth/KeepAlive`, {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                if (response.status === 401) {
+                    portalAuthenticated = false;
+                    portalProfile = null;
+                }
+                // 403 與 PASSWORD_CHANGE_REQUIRED 由全域 fetch 包裝器導向密碼變更頁。
+            } catch (e) { /* 靜默失敗，不影響瀏覽 */ }
+        }
+        setInterval(portalKeepAlive, PORTAL_KEEPALIVE_INTERVAL_MS);
+        document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible') {
+                portalKeepAlive();
+            }
+        });
+
+        function setNewsletterModalMode(isAuthenticated) {
+            const guestSection = document.getElementById('newsletterGuestSection');
+            const memberSection = document.getElementById('newsletterMemberSection');
+            if (!guestSection || !memberSection) return;
+
+            guestSection.style.display = isAuthenticated ? 'none' : '';
+            memberSection.style.display = isAuthenticated ? '' : 'none';
+        }
+
+        function setNewsletterStatus(message, type = 'success') {
+            const status = document.getElementById('newsletterStatus');
+            if (!status) return;
+
+            status.textContent = message || '';
+            status.className = message ? `alert alert-${type} mb-0` : 'alert d-none mb-0';
+        }
+
+        function setNewsletterGuestNotice(message) {
+            const notice = document.getElementById('newsletterGuestNotice');
+            if (!notice) return;
+
+            notice.textContent = message || '';
+            notice.className = message ? 'alert alert-warning mb-0' : 'alert alert-warning d-none mb-0';
+        }
+
+        function setNewsletterControlsDisabled(disabled) {
+            const urbanToggle = document.getElementById('layoutNewsletterUrbanToggle');
+            const housingToggle = document.getElementById('layoutNewsletterHousingToggle');
+            if (urbanToggle) urbanToggle.disabled = disabled;
+            if (housingToggle) housingToggle.disabled = disabled;
+        }
+
+        function syncNewsletterControls() {
+            const urbanToggle = document.getElementById('layoutNewsletterUrbanToggle');
+            const housingToggle = document.getElementById('layoutNewsletterHousingToggle');
+            const urbanLabel = document.getElementById('layoutNewsletterUrbanLabel');
+            const housingLabel = document.getElementById('layoutNewsletterHousingLabel');
+            const email = document.getElementById('newsletterMemberEmail');
+            if (!portalProfile || !urbanToggle || !housingToggle || !urbanLabel || !housingLabel || !email) return;
+
+            const urbanSubscribed = portalProfile.YN_NEWSLETTER_URBAN === 'Y';
+            const housingSubscribed = portalProfile.YN_NEWSLETTER_HOUSING === 'Y';
+
+            email.textContent = portalProfile.Email || '';
+            urbanToggle.checked = urbanSubscribed;
+            housingToggle.checked = housingSubscribed;
+            urbanLabel.textContent = urbanSubscribed ? '已訂閱' : '未訂閱';
+            housingLabel.textContent = housingSubscribed ? '已訂閱' : '未訂閱';
+        }
+
+        async function initNewsletterModal() {
+            setNewsletterStatus('');
+            setNewsletterGuestNotice('');
+            await refreshPortalProfile();
+
+            if (!portalAuthenticated) {
+                setNewsletterModalMode(false);
+                return;
+            }
+
+            setNewsletterModalMode(true);
+            syncNewsletterControls();
+        }
+
+        async function toggleLayoutNewsletter(category, checked) {
+            if (layoutNewsletterSaving) return;
+            layoutNewsletterSaving = true;
+
+            const isUrban = category === 'URBAN_RENEWAL';
+            const toggleId = isUrban ? 'layoutNewsletterUrbanToggle' : 'layoutNewsletterHousingToggle';
+            const labelId = isUrban ? 'layoutNewsletterUrbanLabel' : 'layoutNewsletterHousingLabel';
+            const fieldName = isUrban ? 'YN_NEWSLETTER_URBAN' : 'YN_NEWSLETTER_HOUSING';
+            const categoryName = isUrban ? '都市更新' : '住宅專區';
+
+            setNewsletterStatus('');
+            setNewsletterControlsDisabled(true);
+
+            try {
+                const data = await layoutApiCall(`${window.API_BASE}/api/Portal/ToggleNewsletter`, 'PUT', {
+                    Category: category,
+                    Subscribe: checked
+                });
+
+                if (layoutIsOk(data)) {
+                    document.getElementById(labelId).textContent = checked ? '已訂閱' : '未訂閱';
+                    if (portalProfile) {
+                        portalProfile[fieldName] = checked ? 'Y' : 'N';
+                        portalProfile.YN_NEWSLETTER = (portalProfile.YN_NEWSLETTER_URBAN === 'Y' || portalProfile.YN_NEWSLETTER_HOUSING === 'Y') ? 'Y' : 'N';
+                    }
+                    setNewsletterStatus(checked ? `已訂閱${categoryName}電子報` : `已取消訂閱${categoryName}電子報`);
+                } else {
+                    document.getElementById(toggleId).checked = !checked;
+                    if (data.StatusCode === 401 || data.statusCode === 401) {
+                        portalAuthenticated = false;
+                        portalProfile = null;
+                        setNewsletterModalMode(false);
+                        setNewsletterGuestNotice('登入狀態已逾時，請重新登入後設定電子報。');
+                    } else {
+                        setNewsletterStatus(layoutGetMsg(data), 'danger');
+                    }
+                }
+            } catch (e) {
+                document.getElementById(toggleId).checked = !checked;
+                setNewsletterStatus('連線失敗，請稍後再試', 'danger');
+            } finally {
+                setNewsletterControlsDisabled(false);
+                layoutNewsletterSaving = false;
+            }
+        }
+
+        const newsletterModal = document.getElementById('newsletterModal');
+        if (newsletterModal) {
+            newsletterModal.addEventListener('show.bs.modal', initNewsletterModal);
+        }
+
+        async function doPortalLogout() {
+            try {
+                await fetch(`${window.API_BASE}/api/Auth/Logout`, {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+            } catch (e) { }
+            window.location.href = window.PATH_BASE + '/';
+        }
+    </script>
+
+    
+    
+</body>
+
+</html>
