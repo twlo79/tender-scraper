@@ -395,17 +395,36 @@ def parse_taipei_uro() -> list[dict]:
     return items
 
 
+def _hurc_cached_html() -> str | None:
+    """Make 代抓的國家住都招標公告頁（pcc_cache/YYYY-MM-DD_HHmm_hurc.html），取今天或昨天最新一份。
+    內容不是招標公告頁（錯誤頁、空檔）就當作沒有，改為直連。"""
+    for d in (date.today() + timedelta(days=1), date.today(), date.today() - timedelta(days=1)):
+        files = sorted(PCC_CACHE_DIR.glob(f"{d.isoformat()}*_hurc.html"))
+        if files:
+            html = files[-1].read_text(encoding="utf-8", errors="replace")
+            if "採購案號" in html and "<table" in html:
+                log.info(f"  [國家住宅及都市更新中心] 使用 Make 代抓的 {files[-1].name}")
+                return html
+            log.warning(f"  [國家住宅及都市更新中心] {files[-1].name} 不是招標公告頁，改為直連")
+            return None
+    return None
+
+
 def parse_hurc() -> list[dict]:
     """國家住宅及都市更新中心：table 第 2 張（採購案號|類別|案名|業務單位|公告日期|截止日期|備註|領標資料）
     各 td 無 data-title，文字含欄位前綴如「案名XXX」「公告日期YYYY/MM/DD」，需 strip 前綴。
     """
     BASE = "https://www.hurc.org.tw"
     URL  = f"{BASE}/hurc/procurement"
-    r = get(URL)
-    if not r: return []
+    # 2026-12-30 起 GitHub Actions 連這個網站會逾時（台灣瀏覽器正常），優先讀 Make 代抓的 *_hurc.html
+    html = _hurc_cached_html()
+    if html is None:
+        r = get(URL)
+        if not r: return []
+        html = r.text
     from bs4 import BeautifulSoup
     import re as _re
-    soup = BeautifulSoup(r.text, "lxml")
+    soup = BeautifulSoup(html, "lxml")
     items = []
     tables = soup.find_all("table")
     # 採購資料表：第 2 張（index 1），欄位數 8
