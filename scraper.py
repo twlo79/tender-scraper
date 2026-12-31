@@ -79,7 +79,8 @@ GLOBAL_FILTER = {
         "新建工程", "統包工程", "物業管理", "專案管理", "保險",
         "清洗作業", "鑄鐵直管", "延性鑄鐵", "塗裝", "管線",
         "財物採購", "勞務採購",
-        "自動櫃員機", "太陽光電", "焚紙爐",
+        "自動櫃員機", "太陽光電", "太陽能光電", "焚紙爐",
+        "販賣機", "飲料機", "食品機", "投幣式", "委託專業服務", "作業要點", "出租訊息公告",
     ],
     "regions": ["台北", "臺北", "新北", "瑠公管理處",  # 瑠公管理處轄區皆在台北/新北
         # 雙北行政區；容易和外縣市撞名的保留「區」，中正/中山/信義/大同/大安不列
@@ -1466,7 +1467,8 @@ def find_new_items(name: str, items: list[dict], state: dict) -> list[dict]:
         idx = find_match(i)
         iid, it, idate, _ = _item_fields(i)
         rec = {"id": i.get("id", ""), "title": i.get("title", ""),
-               "date": idate or i.get("date", ""), "url": i.get("url", "")}
+               "date": idate or i.get("date", ""), "url": i.get("url", ""),
+               "agency": i.get("agency", "")}
         if idx is None:
             new.append(i)
             existing.append(rec)
@@ -1478,7 +1480,7 @@ def find_new_items(name: str, items: list[dict], state: dict) -> list[dict]:
         else:
             # 已見過：只補齊舊記錄缺的欄位（url／date／id），並刷新 url，不算新案
             old = existing[idx] if isinstance(existing[idx], dict) else {"title": existing[idx], "id": "", "date": "", "url": ""}
-            for k in ("id", "date"):
+            for k in ("id", "date", "agency"):
                 if not old.get(k) and rec.get(k):
                     old[k] = rec[k]
             if rec["url"]:
@@ -1486,6 +1488,48 @@ def find_new_items(name: str, items: list[dict], state: dict) -> list[dict]:
             existing[idx] = old
     state[name] = existing[-300:]
     return new
+
+
+BACKFILL_ONCE        = "2026-12-31"   # 改全台後的一次性補推；做過會記在 state["_backfill"]，之後不再放寬
+BACKFILL_ONCE_WINDOW = 14             # 一次性補推放寬到近 14 天，之後補推一律用 DATE_WINDOW_DAYS
+
+
+def load_sent_titles() -> set[str]:
+    """sent_log.json（近 30 天）推播過的標題。舊的 state 記錄沒有 pushed 欄位，靠這份判斷推過沒。"""
+    try:
+        data = json.loads(SENT_LOG_FILE.read_text(encoding="utf-8"))
+    except Exception as e:
+        log.warning(f"讀不到 sent_log.json，這次不補推：{e}")
+        return set()
+    return {_norm_title(t) for run in data.values() for n, d in run.items() if n != "_summary"
+            for t in d.get("items", [])}
+
+
+def find_missed_items(name: str, state: dict, new_items: list[dict], sent: set[str],
+                      skip_filters: bool, window: int) -> list[dict]:
+    """看過但沒推過、現在符合篩選條件的案件（例如放寬地區前被擋掉的）。
+    沒有日期的不補，否則會把多年前的舊案翻出來；Google Alerts 只補政府與學校網站，不補新聞。"""
+    fresh  = {_norm_title(i.get("title", "")) for i in new_items}
+    missed = []
+    for e in state.get(name, []):
+        if not isinstance(e, dict) or e.get("pushed") or not normalize_date(e.get("date", "")):
+            continue
+        key = _norm_title(e.get("title", ""))
+        if not key or key in sent or key in fresh:
+            continue
+        if name == "Google Alerts" and not re.search(r"https?://[^/]+\.(?:gov|edu)\.tw(?:/|$)", e.get("url") or ""):
+            continue
+        if (skip_filters or passes_filters(e)) and is_within_date_window(e, window):
+            fresh.add(key)
+            missed.append(dict(e))
+    return missed
+
+
+def mark_pushed(name: str, state: dict, notify: list[dict]):
+    keys = {_norm_title(i.get("title", "")) for i in notify}
+    for e in state.get(name, []):
+        if isinstance(e, dict) and _norm_title(e.get("title", "")) in keys:
+            e["pushed"] = True
 
 
 def _extract_dates(text: str) -> list[date]:
@@ -1714,6 +1758,62 @@ def _unknown_messages(results: dict) -> list[dict]:
     return out
 
 
+# LINE 單張卡片上限 30 KB、網址 1000 字。抓 24 KB／30 筆留餘裕，超過就接到下一則訊息
+MAX_CARD_BYTES = 24 * 1024
+MAX_CARD_ITEMS = 30
+
+
+def _source_heading(src: dict, total: int, cont: bool) -> dict:
+    """來源標題列，點了開該機關的列表頁。"""
+    return {"type": "box", "layout": "vertical", "backgroundColor": "#1d4ed8", "paddingAll": "10px",
+            "cornerRadius": "6px", "margin": "xl", "action": {"type": "uri", "uri": src["url"]},
+            "contents": [{"type": "text", "text": f"{src['name']}　{total} 筆{'（續）' if cont else ''}",
+                          "color": "#ffffff", "weight": "bold", "size": "md", "wrap": True}]}
+
+
+def _case_row(src: dict, item: dict) -> dict:
+    """一筆案件一段文字「月/日 案名」，點了開公告。"""
+    url = item.get("url") or ""
+    if not url.startswith("http") or len(url) > 1000:
+        url = src["url"]
+    iso   = normalize_date(item.get("date", ""))
+    spans = [{"type": "span", "text": f"{_md(iso)}  ", "color": "#9ca3af", "size": "xs"}] if iso else []
+    spans.append({"type": "span", "text": (item.get("title") or "（無標題）")[:60], "color": "#1d4ed8"})
+    return {"type": "text", "size": "sm", "wrap": True, "margin": "lg",
+            "contents": spans, "action": {"type": "uri", "uri": url}}
+
+
+def _list_messages(results: dict, today: str) -> list[dict]:
+    """直式清單：各來源依序往下排，每張卡片都不超過大小與筆數上限。"""
+    size  = lambda o: len(json.dumps(o).encode()) + 2   # requests 送出時中文會跳脫，用同樣方式計算
+    cards: list[list[dict]] = []
+    used = count = 0
+    for src in SOURCES:
+        items = results.get(src["name"], {}).get("notify", [])
+        for n, item in enumerate(items):
+            row  = _case_row(src, item)
+            head = _source_heading(src, len(items), n > 0)
+            need = size(row) + (size(head) if n == 0 else 0)
+            if not cards or count >= MAX_CARD_ITEMS or used + need > MAX_CARD_BYTES:
+                cards.append([head])
+                used, count = 300 + size(head), 0
+            elif n == 0:
+                cards[-1].append(head)
+                used += size(head)
+            cards[-1].append(row)
+            used  += size(row)
+            count += 1
+    total = sum(len(d.get("notify", [])) for d in results.values())
+    out = []
+    for i, rows in enumerate(cards, 1):
+        rows[0] = {**rows[0], "margin": "none"}
+        page = f"（{i}/{len(cards)}）" if len(cards) > 1 else ""
+        out.append({"type": "flex", "altText": f"🆕 政府標案 {today}：{total} 筆{page}",
+                    "contents": {"type": "bubble", "size": "mega",
+                                 "body": {"type": "box", "layout": "vertical", "paddingAll": "12px", "contents": rows}}})
+    return out
+
+
 def build_line_messages(results: dict, run_time: str, original_date: str = "",
                         watch: dict | None = None) -> list[dict]:
     today        = original_date or date.today().strftime("%Y/%m/%d")
@@ -1741,64 +1841,8 @@ def build_line_messages(results: dict, run_time: str, original_date: str = "",
     messages.append({"type": "text", "text": "\n".join(lines)})
     messages += _unknown_messages(results)
 
-    # 各機關 Flex Message（只顯示通過日期篩選的標案）
-    for src in SOURCES:
-        name      = src["name"]
-        new_items = results.get(name, {}).get("notify", [])
-        if not new_items: continue
-
-        # 每張卡片最多 10 筆，超過就分成多張卡片放進 carousel（以前只顯示前 10 筆，後面的被截掉）
-        PER_BUBBLE = 10
-        chunks = [new_items[i:i + PER_BUBBLE] for i in range(0, len(new_items), PER_BUBBLE)][:12]
-        bubbles = []
-        for ci, chunk in enumerate(chunks):
-            body_contents = []
-            for item in chunk:
-                title = item.get("title", "（無標題）")[:60]
-                dt    = item.get("date", "")
-                url   = item.get("url", src["url"])
-                if not url or not url.startswith("http"):
-                    url = src["url"]
-
-                title_obj = {"type": "text", "text": f"🔗 {title}", "size": "sm", "color": "#1d4ed8", "wrap": True}
-                row = {
-                    "type": "box", "layout": "vertical", "margin": "md",
-                    "action": {"type": "uri", "uri": url},
-                    "contents": [title_obj],
-                }
-                if dt:
-                    row["contents"].append({"type": "text", "text": f"📅 {dt}", "size": "xs", "color": "#9ca3af", "margin": "xs"})
-                body_contents.append(row)
-                body_contents.append({"type": "separator", "margin": "md", "color": "#f3f4f6"})
-
-            if body_contents and body_contents[-1].get("type") == "separator":
-                body_contents.pop()
-
-            sub = f"近期新增 {len(new_items)} 筆"
-            if len(chunks) > 1:
-                sub += f"（{ci + 1}/{len(chunks)}，往右滑看更多）"
-            bubbles.append({
-                "type": "bubble",
-                "header": {
-                    "type": "box", "layout": "vertical", "backgroundColor": "#1d4ed8", "paddingAll": "16px",
-                    "contents": [
-                        {"type": "text", "text": name, "color": "#ffffff", "weight": "bold", "size": "md"},
-                        {"type": "text", "text": sub, "color": "#bfdbfe", "size": "sm", "margin": "xs", "wrap": True},
-                    ],
-                },
-                "body": {"type": "box", "layout": "vertical", "paddingAll": "16px", "contents": body_contents},
-                "footer": {
-                    "type": "box", "layout": "vertical", "backgroundColor": "#f9fafb", "paddingAll": "10px",
-                    "contents": [{"type": "button", "style": "link", "color": "#1d4ed8", "height": "sm",
-                                  "action": {"type": "uri", "label": "前往原始網頁", "uri": src["url"]}}],
-                },
-            })
-
-        messages.append({
-            "type": "flex",
-            "altText": f"🆕 {name}：{len(new_items)} 筆新標案",
-            "contents": bubbles[0] if len(bubbles) == 1 else {"type": "carousel", "contents": bubbles},
-        })
+    # 所有來源由上往下排在同一張直式卡片，太長就接到下一則
+    messages += _list_messages(results, today)
 
     if watch:
         messages += _watch_bubbles(watch)
@@ -1862,6 +1906,9 @@ def main():
                 log.info(f"♻️  清除舊 state key：{_src}")
         state["_version"] = _STATE_VER
 
+    sent = load_sent_titles()
+    once = state.get("_backfill") != BACKFILL_ONCE
+
     for src in SOURCES:
         name = src["name"]
         log.info(f"抓取：{name}")
@@ -1876,6 +1923,14 @@ def main():
                 i for i in new_items
                 if (skip_filters or passes_filters(i)) and is_within_date_window(i, window)
             ]
+            # 補推：看過但沒推過的。sent 讀不到時不補，避免重推
+            missed = find_missed_items(name, state, new_items, sent, skip_filters,
+                                       max(window, BACKFILL_ONCE_WINDOW) if once else window) if sent else []
+            for i in missed:
+                log.info(f"  ↻ 補推 {i['date']} {i['title'][:70]}")
+            notify_items += missed
+            mark_pushed(name, state, notify_items)
+            sent |= {_norm_title(i.get("title", "")) for i in missed}   # 同名案件不在其他來源重複補推
             unknown_items = [
                 i for i in new_items
                 if name in UNKNOWN_LOCATION_SOURCES and is_unknown_location(i) and is_within_date_window(i, window)
@@ -1887,6 +1942,9 @@ def main():
         except Exception as e:
             log.error(f"  → 例外：{e}")
             results[name] = {"all": [], "new": [], "notify": [], "error": str(e)}
+
+    if sent:
+        state["_backfill"] = BACKFILL_ONCE
 
     # 追蹤案件：要在 save_state 之前跑，state["_watch"] 才會一起存檔
     watch = collect_watch(results, state) if WATCHLIST else None
