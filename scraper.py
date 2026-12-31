@@ -1491,7 +1491,7 @@ def find_new_items(name: str, items: list[dict], state: dict) -> list[dict]:
 
 
 BACKFILL_ONCE        = "2026-12-31"   # 改全台後的一次性補推；做過會記在 state["_backfill"]，之後不再放寬
-BACKFILL_ONCE_WINDOW = 14             # 一次性補推放寬到近 14 天，之後補推一律用 DATE_WINDOW_DAYS
+BACKFILL_ONCE_WINDOW = 15             # 一次性補推放寬到近 15 天，之後補推一律用 DATE_WINDOW_DAYS
 
 
 def load_sent_titles() -> set[str]:
