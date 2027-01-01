@@ -1,92 +1,4 @@
 {
-  "2026-12-01 01:30": {
-    "_summary": {
-      "total_fetched": 157,
-      "total_new": 12,
-      "total_notify": 0,
-      "line_pushed": false
-    },
-    "台北自來水處": {
-      "fetched": 12,
-      "new": 0,
-      "notify": 0
-    },
-    "國營台鐵": {
-      "fetched": 2,
-      "new": 0,
-      "notify": 0
-    },
-    "農業部 瑠公管理處": {
-      "fetched": 15,
-      "new": 0,
-      "notify": 0
-    },
-    "郵局房地產出租": {
-      "fetched": 4,
-      "new": 0,
-      "notify": 0
-    },
-    "台北市財政局": {
-      "fetched": 7,
-      "new": 0,
-      "notify": 0
-    },
-    "台北市都市更新處": {
-      "fetched": 20,
-      "new": 5,
-      "notify": 0
-    },
-    "國家住宅及都市更新中心": {
-      "fetched": 30,
-      "new": 1,
-      "notify": 0
-    },
-    "新北市住都中心": {
-      "fetched": 5,
-      "new": 0,
-      "notify": 0
-    },
-    "臺北市住都中心": {
-      "fetched": 5,
-      "new": 5,
-      "notify": 0
-    },
-    "國有財產署": {
-      "fetched": 1,
-      "new": 0,
-      "notify": 0
-    },
-    "政府採購網": {
-      "fetched": 0,
-      "new": 0,
-      "notify": 0
-    },
-    "教育部學產基金": {
-      "fetched": 3,
-      "new": 0,
-      "notify": 0
-    },
-    "台北市都發局": {
-      "fetched": 30,
-      "new": 0,
-      "notify": 0
-    },
-    "國防部政治作戰局": {
-      "fetched": 21,
-      "new": 0,
-      "notify": 0
-    },
-    "土地銀行出租不動產": {
-      "fetched": 2,
-      "new": 1,
-      "notify": 0
-    },
-    "Google Alerts": {
-      "fetched": 0,
-      "new": 0,
-      "notify": 0
-    }
-  },
   "2026-12-02 01:30": {
     "_summary": {
       "total_fetched": 146,
@@ -3094,6 +3006,98 @@
         "【招商預告】本館第三停車場地下一樓餐廳將對外招租，歡迎各界踴躍參與",
         "公告標租本分署115年度第11批國有非公用不動產共10標 - 財政部國有財產署",
         "【標售公告】標售冬山鄉進利段257地號等5筆縣有土地案 - 宜蘭縣政府"
+      ]
+    }
+  },
+  "2027-01-01 01:30": {
+    "_summary": {
+      "total_fetched": 189,
+      "total_new": 3,
+      "total_notify": 2,
+      "line_pushed": true
+    },
+    "台北自來水處": {
+      "fetched": 11,
+      "new": 0,
+      "notify": 0
+    },
+    "國營台鐵": {
+      "fetched": 10,
+      "new": 0,
+      "notify": 0
+    },
+    "農業部 瑠公管理處": {
+      "fetched": 15,
+      "new": 0,
+      "notify": 0
+    },
+    "郵局房地產出租": {
+      "fetched": 3,
+      "new": 0,
+      "notify": 0
+    },
+    "台北市財政局": {
+      "fetched": 7,
+      "new": 0,
+      "notify": 0
+    },
+    "台北市都市更新處": {
+      "fetched": 15,
+      "new": 0,
+      "notify": 0
+    },
+    "國家住宅及都市更新中心": {
+      "fetched": 23,
+      "new": 0,
+      "notify": 0
+    },
+    "新北市住都中心": {
+      "fetched": 5,
+      "new": 0,
+      "notify": 0
+    },
+    "臺北市住都中心": {
+      "fetched": 0,
+      "new": 0,
+      "notify": 0
+    },
+    "國有財產署": {
+      "fetched": 5,
+      "new": 0,
+      "notify": 0
+    },
+    "政府採購網": {
+      "fetched": 37,
+      "new": 0,
+      "notify": 0
+    },
+    "教育部學產基金": {
+      "fetched": 3,
+      "new": 0,
+      "notify": 0
+    },
+    "台北市都發局": {
+      "fetched": 30,
+      "new": 0,
+      "notify": 0
+    },
+    "國防部政治作戰局": {
+      "fetched": 21,
+      "new": 0,
+      "notify": 0
+    },
+    "土地銀行出租不動產": {
+      "fetched": 2,
+      "new": 1,
+      "notify": 0
+    },
+    "Google Alerts": {
+      "fetched": 2,
+      "new": 2,
+      "notify": 2,
+      "items": [
+        "宜蘭縣政府財政稅務局標租縣有不動產投標須知",
+        "財政部國有財產署北區分署115年度招標第24批第12標標租不動產資訊"
       ]
     }
   }
